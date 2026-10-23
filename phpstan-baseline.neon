@@ -1,12 +1,6 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^If condition is always false\.$#'
-			identifier: if.alwaysFalse
-			count: 1
-			path: api/config/_cache.php
-
-		-
 			message: '#^PHPDoc type string of property api\\modules\\v1\\Module\:\:\$controllerNamespace is not the same as PHPDoc type string\|null of overridden property yii\\base\\Module\:\:\$controllerNamespace\.$#'
 			identifier: property.phpDocType
 			count: 1
@@ -31,12 +25,6 @@ parameters:
 			path: api/modules/v1/controllers/UserController.php
 
 		-
-			message: '#^Strict comparison using \!\=\= between ''test'' and ''test'' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
-			count: 1
-			path: api/web/index-test.php
-
-		-
 			message: '#^PHPDoc type array of property backend\\assets\\BackendAsset\:\:\$css is not the same as PHPDoc type array\<array\<mixed\>\|string\> of overridden property yii\\web\\AssetBundle\:\:\$css\.$#'
 			identifier: property.phpDocType
 			count: 1
@@ -59,12 +47,6 @@ parameters:
 			identifier: property.phpDocType
 			count: 1
 			path: backend/assets/BackendAsset.php
-
-		-
-			message: '#^If condition is always false\.$#'
-			identifier: if.alwaysFalse
-			count: 1
-			path: backend/config/web.php
 
 		-
 			message: '#^Parameter \#4 \$language of static method yii\\BaseYii\<yii\\web\\IdentityInterface\>\:\:t\(\) expects string\|null, int given\.$#'
@@ -1768,12 +1750,6 @@ parameters:
 			path: backend/views/user/view.php
 
 		-
-			message: '#^Strict comparison using \!\=\= between ''test'' and ''test'' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
-			count: 1
-			path: backend/web/index-test.php
-
-		-
 			message: '#^Only booleans are allowed in a negated boolean, mixed given\.$#'
 			identifier: booleanNot.exprNotBoolean
 			count: 1
@@ -2056,30 +2032,6 @@ parameters:
 			path: common/components/maintenance/views/layouts/main.php
 
 		-
-			message: '#^If condition is always false\.$#'
-			identifier: if.alwaysFalse
-			count: 2
-			path: common/config/base.php
-
-		-
-			message: '#^Ternary operator condition is always true\.$#'
-			identifier: ternary.alwaysTrue
-			count: 1
-			path: common/config/base.php
-
-		-
-			message: '#^If condition is always false\.$#'
-			identifier: if.alwaysFalse
-			count: 1
-			path: common/config/web.php
-
-		-
-			message: '#^If condition is always true\.$#'
-			identifier: if.alwaysTrue
-			count: 1
-			path: common/config/web.php
-
-		-
 			message: '#^Only booleans are allowed in an if condition, mixed given\.$#'
 			identifier: if.condNotBoolean
 			count: 2
@@ -2090,12 +2042,6 @@ parameters:
 			identifier: method.childReturnType
 			count: 1
 			path: common/grid/EnumColumn.php
-
-		-
-			message: '#^Call to an undefined method yii\\base\\Controller\:\:redirect\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: common/helpers.php
 
 		-
 			message: '#^Return type \(bool\|void\) of method m140703_123104_page\:\:down\(\) should be covariant with return type \(bool\) of method yii\\db\\MigrationInterface\:\:down\(\)$#'
@@ -2620,18 +2566,6 @@ parameters:
 			path: frontend/assets/FrontendAsset.php
 
 		-
-			message: '#^If condition is always false\.$#'
-			identifier: if.alwaysFalse
-			count: 1
-			path: frontend/config/_cache.php
-
-		-
-			message: '#^If condition is always false\.$#'
-			identifier: if.alwaysFalse
-			count: 1
-			path: frontend/config/web.php
-
-		-
 			message: '#^Cannot access property \$view on array\<mixed\>\|yii\\db\\ActiveRecord\.$#'
 			identifier: property.nonObject
 			count: 1
@@ -2694,12 +2628,6 @@ parameters:
 		-
 			message: '#^Return type \(array\) of method frontend\\controllers\\SiteController\:\:behaviors\(\) should be covariant with return type \(array\<array\{class\: class\-string, \.\.\.\}\|class\-string\>\) of method yii\\base\\Component\:\:behaviors\(\)$#'
 			identifier: method.childReturnType
-			count: 1
-			path: frontend/controllers/SiteController.php
-
-		-
-			message: '#^Ternary operator condition is always true\.$#'
-			identifier: ternary.alwaysTrue
 			count: 1
 			path: frontend/controllers/SiteController.php
 
@@ -3101,12 +3029,6 @@ parameters:
 			identifier: class.notFound
 			count: 1
 			path: frontend/views/site/contact.php
-
-		-
-			message: '#^Strict comparison using \!\=\= between ''test'' and ''test'' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
-			count: 1
-			path: frontend/web/index-test.php
 
 		-
 			message: '#^Constant YII_APP_BASE_PATH not found\.$#'

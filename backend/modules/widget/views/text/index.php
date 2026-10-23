@@ -64,7 +64,7 @@ $this->params['breadcrumbs'][] = $this->title;
         ]); ?>
     </div>
     <div class="card-footer">
-        <?php echo getDataProviderSummary($dataProvider) ?>
+        <?php echo \common\helpers\DataProviderSummary::text($dataProvider) ?>
     </div>
 </div>
 

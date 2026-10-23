@@ -117,7 +117,7 @@ This is the component as `frontend/config/web.php` declares it:
 'maintenance' => [
     'class' => common\components\maintenance\Maintenance::class,
     'enabled' => function ($app) {
-        if (env('APP_MAINTENANCE') === '1') {
+        if (Env::bool('APP_MAINTENANCE')) {
             return true;
         }
         return $app->keyStorage->get('frontend.maintenance') === 'enabled';
@@ -248,6 +248,41 @@ In view:
 <?php echo $form->field($model->getModel('account'), 'username') ?>
 
 <?php echo $form->field($model->getModel('profile'), 'middlename')->textInput(['maxlength' => 255]) ?>
+```
+
+## Helpers
+
+`common\helpers` holds the small utilities that used to be global functions in `common/helpers.php`.
+The file is gone: a class can be imported from any config file, controller or view, and the static
+analysers can check the calls.
+
+### Env
+
+`common\helpers\Env` reads the variables `common/env.php` loads from `.env`. The lookup order is
+unchanged — `$_ENV` first, then `$_SERVER`, then the default — but the type is explicit:
+
+```php
+use common\helpers\Env;
+
+Env::string('DB_DSN');                // ?string, null when missing
+Env::string('DB_CHARSET', 'utf8mb4'); // ?string with a default
+Env::bool('LINK_ASSETS');             // bool, accepts 1/true/on/yes
+Env::int('GLIDE_MAX_IMAGE_SIZE');     // int, 0 when missing
+Env::get('YII_ENV', 'prod');          // mixed, for anything else
+Env::required('DB_DSN');              // string, throws InvalidArgumentException
+```
+
+`Env::flush()` clears the per-request cache. Tests use it; request handling should not.
+
+### DataProviderSummary
+
+`\common\helpers\DataProviderSummary::text($dataProvider)` renders the "Showing 1-20 of 42 items"
+footer of a grid view. It replaces the removed global helper and emits the same markup:
+
+```php
+<div class="card-footer">
+    <?php echo \common\helpers\DataProviderSummary::text($dataProvider) ?>
+</div>
 ```
 
 ## Other

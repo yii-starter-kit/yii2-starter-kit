@@ -1,4 +1,7 @@
 <?php
+
+use common\helpers\Env;
+
 $config = [
     'homeUrl' => Yii::getAlias('@apiUrl'),
     'controllerNamespace' => 'api\controllers',
@@ -14,7 +17,7 @@ $config = [
         'maintenance' => [
             'class' => common\components\maintenance\Maintenance::class,
             'enabled' => function ($app) {
-                if (env('APP_MAINTENANCE') === '1') {
+                if (Env::bool('APP_MAINTENANCE')) {
                     return true;
                 }
                 return $app->keyStorage->get('frontend.maintenance') === 'enabled';

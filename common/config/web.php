@@ -1,10 +1,12 @@
 <?php
+
+use common\helpers\Env;
+
 $config = [
     'components' => [
         'assetManager' => [
             'class' => yii\web\AssetManager::class,
-            // env() returns strings, so "false" would be truthy here.
-            'linkAssets' => filter_var(env('LINK_ASSETS', false), FILTER_VALIDATE_BOOLEAN),
+            'linkAssets' => Env::bool('LINK_ASSETS', false),
             'appendTimestamp' => YII_ENV_DEV
         ]
     ],

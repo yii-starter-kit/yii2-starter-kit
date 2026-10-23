@@ -1,4 +1,7 @@
 <?php
+
+use common\helpers\Env;
+
 $config = [
     'homeUrl' => Yii::getAlias('@backendUrl'),
     'controllerNamespace' => 'backend\controllers',
@@ -8,8 +11,8 @@ $config = [
             'errorAction' => 'site/error',
         ],
         'request' => [
-            'cookieValidationKey' => env('BACKEND_COOKIE_VALIDATION_KEY'),
-            'baseUrl' => env('BACKEND_BASE_URL'),
+            'cookieValidationKey' => Env::string('BACKEND_COOKIE_VALIDATION_KEY'),
+            'baseUrl' => Env::string('BACKEND_BASE_URL'),
         ],
         'user' => [
             'class' => yii\web\User::class,

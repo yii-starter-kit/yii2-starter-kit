@@ -71,6 +71,6 @@ $this->params['breadcrumbs'][] = Yii::t('backend', 'Update');
         ]); ?>
     </div>
     <div class="card-footer">
-        <?php echo getDataProviderSummary($carouselItemsProvider) ?>
+        <?php echo \common\helpers\DataProviderSummary::text($carouselItemsProvider) ?>
     </div>
 </div>

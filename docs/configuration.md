@@ -5,9 +5,10 @@ Runtime configuration comes from the `.env` file in the project root. `common/en
 files in `common/config`, `frontend/config`, `backend/config`, `api/config` and `storage/config`.
 
 Create the file with `make env`, which copies `.env.dist`, then edit it. `.env` is gitignored and
-must never be committed. `env()` returns `null` for a missing key unless a default is passed, and
-only three call sites pass one: `YII_ENV` falls back to `prod`, `DB_CHARSET` to `utf8mb4` and
-`LINK_ASSETS` to `false`.
+must never be committed. Configuration files read it through `common\helpers\Env`, which returns
+`null` for a missing key unless a default is passed, and only three call sites pass one: `YII_ENV`
+falls back to `prod`, `DB_CHARSET` to `utf8mb4` and `LINK_ASSETS` to `false`. `Env::bool()` and
+`Env::int()` convert the string to the type the component expects.
 
 ## Framework
 

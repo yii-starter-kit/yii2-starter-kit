@@ -1,4 +1,7 @@
 <?php
+
+use common\helpers\Env;
+
 $config = [
     'name' => 'Yii2 Starter Kit',
     'vendorPath' => __DIR__ . '/../../vendor',
@@ -44,25 +47,25 @@ $config = [
             'sourcePath' => '@storage/web/source',
             'cachePath' => '@storage/cache',
             'urlManager' => 'urlManagerStorage',
-            'maxImageSize' => env('GLIDE_MAX_IMAGE_SIZE'),
-            'signKey' => env('GLIDE_SIGN_KEY'),
+            'maxImageSize' => Env::int('GLIDE_MAX_IMAGE_SIZE'),
+            'signKey' => Env::string('GLIDE_SIGN_KEY'),
         ],
 
         'mailer' => [
             'class' => yii\swiftmailer\Mailer::class,
             'messageConfig' => [
                 'charset' => 'UTF-8',
-                'from' => env('ADMIN_EMAIL'),
+                'from' => Env::string('ADMIN_EMAIL'),
             ],
         ],
 
         'db' => [
             'class' => yii\db\Connection::class,
-            'dsn' => env('DB_DSN'),
-            'username' => env('DB_USERNAME'),
-            'password' => env('DB_PASSWORD'),
-            'tablePrefix' => env('DB_TABLE_PREFIX'),
-            'charset' => env('DB_CHARSET', 'utf8mb4'),
+            'dsn' => Env::string('DB_DSN'),
+            'username' => Env::string('DB_USERNAME'),
+            'password' => Env::string('DB_PASSWORD'),
+            'tablePrefix' => Env::string('DB_TABLE_PREFIX'),
+            'charset' => Env::string('DB_CHARSET', 'utf8mb4'),
             'enableSchemaCache' => YII_ENV_PROD,
         ],
 
@@ -127,22 +130,22 @@ $config = [
 
         'urlManagerBackend' => \yii\helpers\ArrayHelper::merge(
             [
-                'hostInfo' => env('BACKEND_HOST_INFO'),
-                'baseUrl' => env('BACKEND_BASE_URL'),
+                'hostInfo' => Env::string('BACKEND_HOST_INFO'),
+                'baseUrl' => Env::string('BACKEND_BASE_URL'),
             ],
             require(Yii::getAlias('@backend/config/_urlManager.php'))
         ),
         'urlManagerFrontend' => \yii\helpers\ArrayHelper::merge(
             [
-                'hostInfo' => env('FRONTEND_HOST_INFO'),
-                'baseUrl' => env('FRONTEND_BASE_URL'),
+                'hostInfo' => Env::string('FRONTEND_HOST_INFO'),
+                'baseUrl' => Env::string('FRONTEND_BASE_URL'),
             ],
             require(Yii::getAlias('@frontend/config/_urlManager.php'))
         ),
         'urlManagerStorage' => \yii\helpers\ArrayHelper::merge(
             [
-                'hostInfo' => env('STORAGE_HOST_INFO'),
-                'baseUrl' => env('STORAGE_BASE_URL'),
+                'hostInfo' => Env::string('STORAGE_HOST_INFO'),
+                'baseUrl' => Env::string('STORAGE_BASE_URL'),
             ],
             require(Yii::getAlias('@storage/config/_urlManager.php'))
         ),
@@ -153,8 +156,8 @@ $config = [
         ],
     ],
     'params' => [
-        'adminEmail' => env('ADMIN_EMAIL'),
-        'robotEmail' => env('ROBOT_EMAIL'),
+        'adminEmail' => Env::string('ADMIN_EMAIL'),
+        'robotEmail' => Env::string('ROBOT_EMAIL'),
         'availableLocales' => [
             'en-US' => 'English (US)',
             'ru-RU' => 'Русский (РФ)',
@@ -176,7 +179,7 @@ if (YII_ENV_PROD) {
         'class' => yii\log\EmailTarget::class,
         'except' => ['yii\web\HttpException:*'],
         'levels' => ['error', 'warning'],
-        'message' => ['from' => env('ROBOT_EMAIL'), 'to' => env('ADMIN_EMAIL')],
+        'message' => ['from' => Env::string('ROBOT_EMAIL'), 'to' => Env::string('ADMIN_EMAIL')],
     ];
 }
 
@@ -191,8 +194,8 @@ if (YII_ENV_DEV) {
     ];
     $config['components']['mailer']['transport'] = [
         'class' => 'Swift_SmtpTransport',
-        'host' => env('SMTP_HOST'),
-        'port' => env('SMTP_PORT'),
+        'host' => Env::string('SMTP_HOST'),
+        'port' => Env::string('SMTP_PORT'),
     ];
 }
 

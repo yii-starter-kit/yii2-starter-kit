@@ -3,9 +3,6 @@
 // Composer
 require __DIR__ . '/../../vendor/autoload.php';
 
-// Helpers
-require_once(__DIR__ . '/../../common/helpers.php');
-
 // Environment
 require(__DIR__ . '/../../tests/bootstrap.php');
 

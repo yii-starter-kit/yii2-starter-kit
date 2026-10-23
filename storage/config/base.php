@@ -1,4 +1,7 @@
 <?php
+
+use common\helpers\Env;
+
 /**
  * @author Eugene Terentev <eugene@terentev.net>
  */
@@ -15,8 +18,8 @@ return [
             'class' => \YiiStarterKit\glide\components\Glide::class,
             'sourcePath' => '@storage/web/source',
             'cachePath' => '@storage/cache',
-            'maxImageSize' => env('GLIDE_MAX_IMAGE_SIZE'),
-            'signKey' => env('GLIDE_SIGN_KEY')
+            'maxImageSize' => Env::int('GLIDE_MAX_IMAGE_SIZE'),
+            'signKey' => Env::string('GLIDE_SIGN_KEY')
         ]
     ]
 ];

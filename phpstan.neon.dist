@@ -1,0 +1,36 @@
+# The strict and deprecation rulesets are registered automatically by
+# `phpstan/extension-installer` (see the `allow-plugins` section of
+# `composer.json`). Do not include them here as well: PHPStan reports
+# "These files are included multiple times".
+includes:
+    - phpstan-baseline.neon
+
+parameters:
+    level: 5
+    treatPhpDocTypesAsCertain: false
+
+    paths:
+        - api
+        - backend
+        - common
+        - console
+        - frontend
+        - storage
+        - tests
+
+    bootstrapFiles:
+        - phpstan-bootstrap.php
+
+    # `common/migrations/db/m140703_123055_log.php` and `..._123813_rbac.php`
+    # `require()` the matching Yii migration through a runtime alias and extend
+    # the (global) class it declares. Index those symbols so the analyser can
+    # resolve the parent classes instead of reporting `class.notFound`.
+    scanFiles:
+        - vendor/yiisoft/yii2/log/migrations/m141106_185632_log_init.php
+        - vendor/yiisoft/yii2/rbac/migrations/m140506_102106_rbac_init.php
+
+    excludePaths:
+        - */runtime/*
+        - */web/bundle/*
+        - tests/_output/*
+        - tests/_data/*

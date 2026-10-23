@@ -69,7 +69,28 @@
     "codeception/module-asserts": "^3.0",
     "codeception/module-yii2": "^1.1",
     "codeception/module-phpbrowser": "^3.0",
-    "codeception/module-filesystem": "^3.0"
+    "codeception/module-filesystem": "^3.0",
+    "yiisoft/yii2-coding-standards": "^3.0",
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+    "phpstan/phpstan": "^2.3",
+    "phpstan/phpstan-strict-rules": "^2.1",
+    "phpstan/phpstan-deprecation-rules": "^2.0",
+    "phpstan/extension-installer": "^1.4",
+    "php-parallel-lint/php-parallel-lint": "^1.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "common\\": "common/",
+      "console\\": "console/",
+      "backend\\": "backend/",
+      "frontend\\": "frontend/",
+      "api\\": "api/"
+    },
+    "exclude-from-classmap": [
+      "common/migrations/",
+      "*/runtime/",
+      "*/web/bundle/"
+    ]
   },
   "autoload-dev": {
     "psr-4": {
@@ -83,7 +104,9 @@
     "process-timeout": 1800,
     "optimize-autoloader": true,
     "allow-plugins": {
-      "yiisoft/yii2-composer": true
+      "yiisoft/yii2-composer": true,
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "phpstan/extension-installer": true
     }
   },
   "repositories": [
@@ -119,6 +142,10 @@
       "docker compose exec -T console ./vendor/bin/codecept build",
       "docker compose exec -T console php tests/bin/yii app/setup --interactive=0",
       "echo 'open a new terminal and run \"docker compose exec -T console vendor/bin/codecept run\"' && docker compose exec -T console php -S localhost:8080"
-    ]
+    ],
+    "lint": "parallel-lint api backend common console frontend storage tests",
+    "static": "phpstan --memory-limit=-1",
+    "cs": "phpcs",
+    "cs-fix": "phpcbf"
   }
 }

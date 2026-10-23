@@ -1,0 +1,3331 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: api/config/_cache.php
+
+		-
+			message: '#^PHPDoc type string of property api\\modules\\v1\\Module\:\:\$controllerNamespace is not the same as PHPDoc type string\|null of overridden property yii\\base\\Module\:\:\$controllerNamespace\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: api/modules/v1/Module.php
+
+		-
+			message: '#^Return type \(array\) of method api\\modules\\v1\\Module\:\:behaviors\(\) should be covariant with return type \(array\<array\{class\: class\-string, \.\.\.\}\|class\-string\>\) of method yii\\base\\Component\:\:behaviors\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: api/modules/v1/Module.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, array\<mixed\>\|yii\\db\\ActiveRecord\|null given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: api/modules/v1/controllers/ArticleController.php
+
+		-
+			message: '#^Return type \(array\) of method api\\modules\\v1\\controllers\\UserController\:\:behaviors\(\) should be covariant with return type \(array\<array\{class\: class\-string, \.\.\.\}\|class\-string\>\) of method yii\\rest\\Controller\<yii\\base\\Module\>\:\:behaviors\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: api/modules/v1/controllers/UserController.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between ''test'' and ''test'' will always evaluate to false\.$#'
+			identifier: notIdentical.alwaysFalse
+			count: 1
+			path: api/web/index-test.php
+
+		-
+			message: '#^PHPDoc type array of property backend\\assets\\BackendAsset\:\:\$css is not the same as PHPDoc type array\<array\<mixed\>\|string\> of overridden property yii\\web\\AssetBundle\:\:\$css\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: backend/assets/BackendAsset.php
+
+		-
+			message: '#^PHPDoc type array of property backend\\assets\\BackendAsset\:\:\$depends is not the same as PHPDoc type array\<class\-string\> of overridden property yii\\web\\AssetBundle\:\:\$depends\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: backend/assets/BackendAsset.php
+
+		-
+			message: '#^PHPDoc type array of property backend\\assets\\BackendAsset\:\:\$js is not the same as PHPDoc type array\<array\<mixed\>\|string\> of overridden property yii\\web\\AssetBundle\:\:\$js\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: backend/assets/BackendAsset.php
+
+		-
+			message: '#^PHPDoc type string of property backend\\assets\\BackendAsset\:\:\$sourcePath is not the same as PHPDoc type string\|null of overridden property yii\\web\\AssetBundle\:\:\$sourcePath\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: backend/assets/BackendAsset.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: backend/config/web.php
+
+		-
+			message: '#^Parameter \#4 \$language of static method yii\\BaseYii\<yii\\web\\IdentityInterface\>\:\:t\(\) expects string\|null, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: backend/controllers/SignInController.php
+
+		-
+			message: '#^Property yii\\data\\BaseDataProvider\:\:\$sort \(bool\|yii\\data\\Sort\) does not accept array\<string, array\<string, int\>\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: backend/controllers/TimelineEventController.php
+
+		-
+			message: '#^Only booleans are allowed in &&, common\\models\\User\|null given on the right side\.$#'
+			identifier: booleanAnd.rightNotBoolean
+			count: 2
+			path: backend/controllers/UserController.php
+
+		-
+			message: '#^Variable \$content might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/mail/layouts/html.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: backend/mail/layouts/html.php
+
+		-
+			message: '#^Variable \$content might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/mail/layouts/text.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, common\\models\\User\|null given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: backend/models/LoginForm.php
+
+		-
+			message: '#^Method backend\\models\\UserForm\:\:save\(\) should return common\\models\\User\|null but returns bool\.$#'
+			identifier: return.type
+			count: 1
+			path: backend/models/UserForm.php
+
+		-
+			message: '#^Parameter \#1 \$datetime of function strtotime expects string, int given\.$#'
+			identifier: argument.type
+			count: 6
+			path: backend/models/search/UserSearch.php
+
+		-
+			message: '#^Property common\\models\\Article\:\:\$published_at \(int\) does not accept string\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: backend/modules/content/controllers/ArticleController.php
+
+		-
+			message: '#^Property yii\\data\\BaseDataProvider\:\:\$sort \(bool\|yii\\data\\Sort\) does not accept array\<string, array\<string, int\>\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: backend/modules/content/controllers/ArticleController.php
+
+		-
+			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/content/views/article/create.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/content/views/article/create.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$categories common\\models\\ArticleCategory\[\]\)\: Unexpected token "\$categories", expected type at offset 87 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/content/views/article/create.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model      common\\models\\Article\)\: Unexpected token "\$model", expected type at offset 45 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/content/views/article/create.php
+
+		-
+			message: '#^Variable \$categories might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/content/views/article/create.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/content/views/article/create.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/modules/content/views/article/create.php
+
+		-
+			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/content/views/category/index.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/content/views/category/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$categories   common\\models\\ArticleCategory\[\]\)\: Unexpected token "\$categories", expected type at offset 217 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/content/views/category/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$dataProvider yii\\data\\ActiveDataProvider\)\: Unexpected token "\$dataProvider", expected type at offset 129 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/content/views/category/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model        ArticleCategory\)\: Unexpected token "\$model", expected type at offset 179 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/content/views/category/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$searchModel  backend\\modules\\content\\models\\search\\ArticleCategorySearch\)\: Unexpected token "\$searchModel", expected type at offset 47 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/content/views/category/index.php
+
+		-
+			message: '#^Variable \$categories might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/content/views/category/index.php
+
+		-
+			message: '#^Variable \$dataProvider might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: backend/modules/content/views/category/index.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/content/views/category/index.php
+
+		-
+			message: '#^Variable \$searchModel might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/content/views/category/index.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/content/views/category/index.php
+
+		-
+			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/content/views/category/update.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/content/views/category/update.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$categories common\\models\\ArticleCategory\[\]\)\: Unexpected token "\$categories", expected type at offset 95 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/content/views/category/update.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model      common\\models\\ArticleCategory\)\: Unexpected token "\$model", expected type at offset 45 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/content/views/category/update.php
+
+		-
+			message: '#^Variable \$categories might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/content/views/category/update.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: backend/modules/content/views/category/update.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/content/views/category/update.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/content/views/page/_form.php
+
+		-
+			message: '#^PHPDoc tag @var does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/content/views/page/_form.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model common\\models\\Page\)\: Unexpected token "\$model", expected type at offset 40 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/content/views/page/_form.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 7
+			path: backend/modules/content/views/page/_form.php
+
+		-
+			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/content/views/page/index.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/content/views/page/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$dataProvider yii\\data\\ActiveDataProvider\)\: Unexpected token "\$dataProvider", expected type at offset 103 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/content/views/page/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model        common\\models\\Page\)\: Unexpected token "\$model", expected type at offset 153 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/content/views/page/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$searchModel  \\backend\\models\\search\\PageSearch\)\: Unexpected token "\$searchModel", expected type at offset 47 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/content/views/page/index.php
+
+		-
+			message: '#^Variable \$dataProvider might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/content/views/page/index.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/content/views/page/index.php
+
+		-
+			message: '#^Variable \$searchModel might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/content/views/page/index.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/content/views/page/index.php
+
+		-
+			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/content/views/page/update.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/content/views/page/update.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model common\\models\\Page\)\: Unexpected token "\$model", expected type at offset 40 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/content/views/page/update.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: backend/modules/content/views/page/update.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/content/views/page/update.php
+
+		-
+			message: '#^PHPDoc type string of property backend\\modules\\file\\controllers\\ManagerController\:\:\$layout is not the same as PHPDoc type string\|false\|null of overridden property yii\\base\\Controller\<yii\\base\\Module\>\:\:\$layout\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: backend/modules/file/controllers/ManagerController.php
+
+		-
+			message: '#^Return type \(array\) of method backend\\modules\\file\\controllers\\ManagerController\:\:actions\(\) should be covariant with return type \(array\<array\{class\: class\-string, \.\.\.\}\|class\-string\>\) of method yii\\base\\Controller\<yii\\base\\Module\>\:\:actions\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: backend/modules/file/controllers/ManagerController.php
+
+		-
+			message: '#^Property yii\\data\\BaseDataProvider\:\:\$sort \(bool\|yii\\data\\Sort\) does not accept array\<string, array\<string, int\>\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: backend/modules/file/controllers/StorageController.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: backend/modules/file/controllers/StorageController.php
+
+		-
+			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/file/views/manager/index.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/file/views/manager/index.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: backend/modules/file/views/manager/index.php
+
+		-
+			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/file/views/storage/index.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/file/views/storage/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$components   array\)\: Unexpected token "\$components", expected type at offset 177 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/file/views/storage/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$dataProvider yii\\data\\ActiveDataProvider\)\: Unexpected token "\$dataProvider", expected type at offset 127 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/file/views/storage/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$searchModel  \\backend\\modules\\file\\models\\search\\FileStorageItemSearch\)\: Unexpected token "\$searchModel", expected type at offset 47 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/file/views/storage/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$totalSize    integer\)\: Unexpected token "\$totalSize", expected type at offset 205 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/file/views/storage/index.php
+
+		-
+			message: '#^Variable \$components might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/file/views/storage/index.php
+
+		-
+			message: '#^Variable \$dataProvider might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: backend/modules/file/views/storage/index.php
+
+		-
+			message: '#^Variable \$searchModel might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: backend/modules/file/views/storage/index.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: backend/modules/file/views/storage/index.php
+
+		-
+			message: '#^Variable \$totalSize might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/file/views/storage/index.php
+
+		-
+			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/file/views/storage/view.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/file/views/storage/view.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model common\\models\\FileStorageItem\)\: Unexpected token "\$model", expected type at offset 40 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/file/views/storage/view.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: backend/modules/file/views/storage/view.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/file/views/storage/view.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/modules/rbac/views/rbac-auth-assignment/_form.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/rbac/views/rbac-auth-assignment/create.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/modules/rbac/views/rbac-auth-assignment/create.php
+
+		-
+			message: '#^Variable \$dataProvider might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: backend/modules/rbac/views/rbac-auth-assignment/index.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: backend/modules/rbac/views/rbac-auth-assignment/index.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/modules/rbac/views/rbac-auth-assignment/update.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/modules/rbac/views/rbac-auth-assignment/update.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: backend/modules/rbac/views/rbac-auth-assignment/view.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/rbac/views/rbac-auth-assignment/view.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/rbac/views/rbac-auth-item-child/_form.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/rbac/views/rbac-auth-item-child/create.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/modules/rbac/views/rbac-auth-item-child/create.php
+
+		-
+			message: '#^Variable \$dataProvider might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: backend/modules/rbac/views/rbac-auth-item-child/index.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: backend/modules/rbac/views/rbac-auth-item-child/index.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/modules/rbac/views/rbac-auth-item-child/update.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/modules/rbac/views/rbac-auth-item-child/update.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: backend/modules/rbac/views/rbac-auth-item-child/view.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/rbac/views/rbac-auth-item-child/view.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 7
+			path: backend/modules/rbac/views/rbac-auth-item/_form.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/rbac/views/rbac-auth-item/create.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/modules/rbac/views/rbac-auth-item/create.php
+
+		-
+			message: '#^Variable \$dataProvider might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: backend/modules/rbac/views/rbac-auth-item/index.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: backend/modules/rbac/views/rbac-auth-item/index.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/rbac/views/rbac-auth-item/update.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/modules/rbac/views/rbac-auth-item/update.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/rbac/views/rbac-auth-item/view.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/rbac/views/rbac-auth-item/view.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/rbac/views/rbac-auth-rule/_form.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/rbac/views/rbac-auth-rule/create.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/modules/rbac/views/rbac-auth-rule/create.php
+
+		-
+			message: '#^Variable \$dataProvider might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: backend/modules/rbac/views/rbac-auth-rule/index.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: backend/modules/rbac/views/rbac-auth-rule/index.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/rbac/views/rbac-auth-rule/update.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/modules/rbac/views/rbac-auth-rule/update.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/rbac/views/rbac-auth-rule/view.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/rbac/views/rbac-auth-rule/view.php
+
+		-
+			message: '#^Call to function in_array\(\) requires parameter \#3 to be set\.$#'
+			identifier: function.strict
+			count: 2
+			path: backend/modules/system/controllers/CacheController.php
+
+		-
+			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
+			identifier: equal.notAllowed
+			count: 1
+			path: backend/modules/system/controllers/CacheController.php
+
+		-
+			message: '#^Call to method getCpuUsage\(\) on an unknown class Probe\\provider\\AbstractProvider\.$#'
+			identifier: class.notFound
+			count: 1
+			path: backend/modules/system/controllers/InformationController.php
+
+		-
+			message: '#^Call to method getFreeMem\(\) on an unknown class Probe\\provider\\AbstractProvider\.$#'
+			identifier: class.notFound
+			count: 1
+			path: backend/modules/system/controllers/InformationController.php
+
+		-
+			message: '#^Call to method getTotalMem\(\) on an unknown class Probe\\provider\\AbstractProvider\.$#'
+			identifier: class.notFound
+			count: 2
+			path: backend/modules/system/controllers/InformationController.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, mixed given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: backend/modules/system/controllers/InformationController.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: backend/modules/system/controllers/InformationController.php
+
+		-
+			message: '#^Property yii\\data\\BaseDataProvider\:\:\$sort \(bool\|yii\\data\\Sort\) does not accept array\<string, array\<string, int\>\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: backend/modules/system/controllers/KeyStorageController.php
+
+		-
+			message: '#^Access to an undefined property yii\\db\\QueryInterface\:\:\$where\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/modules/system/controllers/LogController.php
+
+		-
+			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
+			identifier: equal.notAllowed
+			count: 1
+			path: backend/modules/system/controllers/LogController.php
+
+		-
+			message: '#^PHPDoc tag @throws with type backend\\modules\\system\\controllers\\HttpException is not subtype of Throwable$#'
+			identifier: throws.notThrowable
+			count: 1
+			path: backend/modules/system/controllers/LogController.php
+
+		-
+			message: '#^Property yii\\data\\BaseDataProvider\:\:\$sort \(bool\|yii\\data\\Sort\) does not accept array\<string, array\<string, int\>\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: backend/modules/system/controllers/LogController.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: backend/modules/system/controllers/SettingsController.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: backend/modules/system/views/cache/index.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/system/views/information/fail.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/system/views/information/index.php
+
+		-
+			message: '#^PHPDoc tag @var does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/system/views/information/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$provider \\probe\\provider\\ProviderInterface\)\: Unexpected token "\$provider", expected type at offset 96 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/system/views/information/index.php
+
+		-
+			message: '#^Variable \$provider might not be defined\.$#'
+			identifier: variable.undefined
+			count: 20
+			path: backend/modules/system/views/information/index.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: backend/modules/system/views/information/index.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/system/views/key-storage/_form.php
+
+		-
+			message: '#^PHPDoc tag @var does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/system/views/key-storage/_form.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$form  yii\\bootstrap4\\ActiveForm\)\: Unexpected token "\$form", expected type at offset 84 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/system/views/key-storage/_form.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model common\\models\\KeyStorageItem\)\: Unexpected token "\$model", expected type at offset 40 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/system/views/key-storage/_form.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 7
+			path: backend/modules/system/views/key-storage/_form.php
+
+		-
+			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/system/views/key-storage/index.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/system/views/key-storage/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$dataProvider yii\\data\\ActiveDataProvider\)\: Unexpected token "\$dataProvider", expected type at offset 127 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/system/views/key-storage/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model        common\\models\\KeyStorageItem\)\: Unexpected token "\$model", expected type at offset 177 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/system/views/key-storage/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$searchModel  backend\\modules\\system\\models\\search\\KeyStorageItemSearch\)\: Unexpected token "\$searchModel", expected type at offset 47 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/system/views/key-storage/index.php
+
+		-
+			message: '#^Variable \$dataProvider might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: backend/modules/system/views/key-storage/index.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/system/views/key-storage/index.php
+
+		-
+			message: '#^Variable \$searchModel might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/system/views/key-storage/index.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/system/views/key-storage/index.php
+
+		-
+			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/system/views/key-storage/update.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/system/views/key-storage/update.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model common\\models\\KeyStorageItem\)\: Unexpected token "\$model", expected type at offset 40 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/system/views/key-storage/update.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: backend/modules/system/views/key-storage/update.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/system/views/key-storage/update.php
+
+		-
+			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/system/views/log/index.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/system/views/log/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$dataProvider yii\\data\\ActiveDataProvider\)\: Unexpected token "\$dataProvider", expected type at offset 122 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/system/views/log/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$searchModel  backend\\modules\\system\\models\\search\\SystemLogSearch\)\: Unexpected token "\$searchModel", expected type at offset 47 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/system/views/log/index.php
+
+		-
+			message: '#^Variable \$dataProvider might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: backend/modules/system/views/log/index.php
+
+		-
+			message: '#^Variable \$searchModel might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/system/views/log/index.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: backend/modules/system/views/log/index.php
+
+		-
+			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/system/views/log/view.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/system/views/log/view.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model backend\\modules\\system\\models\\SystemLog\)\: Unexpected token "\$model", expected type at offset 40 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/system/views/log/view.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/modules/system/views/log/view.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/system/views/log/view.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model \\common\\components\\keyStorage\\FormModel\)\: Unexpected token "\$model", expected type at offset 12 on line 2$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/system/views/settings/index.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/system/views/settings/index.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/system/views/settings/index.php
+
+		-
+			message: '#^Access to an undefined property yii\\base\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/modules/translation/controllers/DefaultController.php
+
+		-
+			message: '#^Loose comparison via "\!\=" is not allowed\.$#'
+			identifier: notEqual.notAllowed
+			count: 1
+			path: backend/modules/translation/controllers/DefaultController.php
+
+		-
+			message: '#^Parameter \#1 \$action \(string\) of method backend\\modules\\translation\\controllers\\DefaultController\:\:beforeAction\(\) should be compatible with parameter \$action \(yii\\base\\Action\<static\(yii\\base\\Controller\<T of yii\\base\\Module \= yii\\base\\Module\>\)\>\) of method yii\\web\\Controller\<yii\\base\\Module\>\:\:beforeAction\(\)$#'
+			identifier: method.childParameterType
+			count: 1
+			path: backend/modules/translation/controllers/DefaultController.php
+
+		-
+			message: '#^Parameter \#1 \$action of method yii\\web\\Controller\<yii\\base\\Module\>\:\:beforeAction\(\) expects yii\\base\\Action\<static\(backend\\modules\\translation\\controllers\\DefaultController\)\>, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: backend/modules/translation/controllers/DefaultController.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 2
+			path: backend/modules/translation/controllers/DefaultController.php
+
+		-
+			message: '#^Call to function in_array\(\) requires parameter \#3 to be set\.$#'
+			identifier: function.strict
+			count: 1
+			path: backend/modules/translation/models/Source.php
+
+		-
+			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
+			identifier: equal.notAllowed
+			count: 1
+			path: backend/modules/translation/models/Source.php
+
+		-
+			message: '#^Call to function in_array\(\) requires parameter \#3 to be set\.$#'
+			identifier: function.strict
+			count: 2
+			path: backend/modules/translation/models/search/SourceSearch.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: backend/modules/translation/models/search/SourceSearch.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/translation/views/default/_form.php
+
+		-
+			message: '#^PHPDoc tag @var does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/translation/views/default/_form.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$languages array\)\: Unexpected token "\$languages", expected type at offset 87 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/translation/views/default/_form.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model     \\common\\base\\MultiModel\)\: Unexpected token "\$model", expected type at offset 44 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/translation/views/default/_form.php
+
+		-
+			message: '#^Variable \$languages might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/translation/views/default/_form.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/translation/views/default/_form.php
+
+		-
+			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/translation/views/default/index.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/translation/views/default/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$dataProvider       yii\\data\\ActiveDataProvider\)\: Unexpected token "\$dataProvider", expected type at offset 136 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/translation/views/default/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$languages          array\)\: Unexpected token "\$languages", expected type at offset 244 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/translation/views/default/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model              \\common\\base\\MultiModel\)\: Unexpected token "\$model", expected type at offset 192 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/translation/views/default/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$searchModel        backend\\modules\\translation\\models\\search\\SourceSearch\)\: Unexpected token "\$searchModel", expected type at offset 53 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/translation/views/default/index.php
+
+		-
+			message: '#^Variable \$dataProvider might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/translation/views/default/index.php
+
+		-
+			message: '#^Variable \$languages might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: backend/modules/translation/views/default/index.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/translation/views/default/index.php
+
+		-
+			message: '#^Variable \$searchModel might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/translation/views/default/index.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/translation/views/default/index.php
+
+		-
+			message: '#^File ends with a trailing whitespace\. This may cause problems when running the code in the web browser\. Remove the closing \?\> mark or remove the whitespace\.$#'
+			identifier: whitespace.fileEnd
+			count: 1
+			path: backend/modules/translation/views/default/update.php
+
+		-
+			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/translation/views/default/update.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/translation/views/default/update.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$languages array\)\: Unexpected token "\$languages", expected type at offset 87 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/translation/views/default/update.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model     \\common\\base\\MultiModel\)\: Unexpected token "\$model", expected type at offset 44 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/translation/views/default/update.php
+
+		-
+			message: '#^Variable \$languages might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/translation/views/default/update.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/translation/views/default/update.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/modules/translation/views/default/update.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, common\\models\\WidgetCarousel\|null given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: backend/modules/widget/controllers/CarouselItemController.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/widget/views/carousel/_form.php
+
+		-
+			message: '#^PHPDoc tag @var does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/widget/views/carousel/_form.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model common\\models\\WidgetCarousel\)\: Unexpected token "\$model", expected type at offset 40 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/widget/views/carousel/_form.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/modules/widget/views/carousel/_form.php
+
+		-
+			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/widget/views/carousel/item/create.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/widget/views/carousel/item/create.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$carousel common\\models\\WidgetCarousel\)\: Unexpected token "\$carousel", expected type at offset 94 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/widget/views/carousel/item/create.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model    common\\models\\WidgetCarouselItem\)\: Unexpected token "\$model", expected type at offset 43 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/widget/views/carousel/item/create.php
+
+		-
+			message: '#^Variable \$carousel might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: backend/modules/widget/views/carousel/item/create.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/widget/views/carousel/item/create.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/modules/widget/views/carousel/item/create.php
+
+		-
+			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/widget/views/carousel/item/update.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/widget/views/carousel/item/update.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model common\\models\\WidgetCarouselItem\)\: Unexpected token "\$model", expected type at offset 40 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/widget/views/carousel/item/update.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/widget/views/carousel/item/update.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/modules/widget/views/carousel/item/update.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/widget/views/menu/_form.php
+
+		-
+			message: '#^PHPDoc tag @var does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/widget/views/menu/_form.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model common\\models\\WidgetMenu\)\: Unexpected token "\$model", expected type at offset 40 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/widget/views/menu/_form.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 7
+			path: backend/modules/widget/views/menu/_form.php
+
+		-
+			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/widget/views/menu/index.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/widget/views/menu/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$dataProvider yii\\data\\ActiveDataProvider\)\: Unexpected token "\$dataProvider", expected type at offset 118 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/widget/views/menu/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model        common\\models\\WidgetMenu\)\: Unexpected token "\$model", expected type at offset 168 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/widget/views/menu/index.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$searchModel  \\backend\\modules\\widget\\models\\search\\MenuSearch\)\: Unexpected token "\$searchModel", expected type at offset 47 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/widget/views/menu/index.php
+
+		-
+			message: '#^Variable \$dataProvider might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: backend/modules/widget/views/menu/index.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/widget/views/menu/index.php
+
+		-
+			message: '#^Variable \$searchModel might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/modules/widget/views/menu/index.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/widget/views/menu/index.php
+
+		-
+			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/widget/views/menu/update.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/widget/views/menu/update.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model common\\models\\WidgetMenu\)\: Unexpected token "\$model", expected type at offset 40 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/widget/views/menu/update.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: backend/modules/widget/views/menu/update.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/widget/views/menu/update.php
+
+		-
+			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: backend/modules/widget/views/text/update.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: backend/modules/widget/views/text/update.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model common\\models\\WidgetText\)\: Unexpected token "\$model", expected type at offset 40 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/modules/widget/views/text/update.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: backend/modules/widget/views/text/update.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/modules/widget/views/text/update.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 2
+			path: backend/views/_gii/templates/controller.php
+
+		-
+			message: '#^Call to function in_array\(\) requires parameter \#3 to be set\.$#'
+			identifier: function.strict
+			count: 1
+			path: backend/views/_gii/templates/views/_form.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: backend/views/_gii/templates/views/_form.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 3
+			path: backend/views/_gii/templates/views/index.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, mixed given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 6
+			path: backend/views/layouts/base.php
+
+		-
+			message: '''
+				#^Call to deprecated method powered\(\) of class yii\\BaseYii\:
+				since 2\.0\.14, this method will be removed in 2\.1\.0\.$#
+			'''
+			identifier: staticMethod.deprecated
+			count: 1
+			path: backend/views/layouts/common.php
+
+		-
+			message: '#^Call to function in_array\(\) requires parameter \#3 to be set\.$#'
+			identifier: function.strict
+			count: 1
+			path: backend/views/layouts/common.php
+
+		-
+			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
+			identifier: equal.notAllowed
+			count: 6
+			path: backend/views/layouts/common.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, mixed given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 10
+			path: backend/views/layouts/common.php
+
+		-
+			message: '#^Parameter \#1 \$default of method common\\models\\UserProfile\:\:getAvatar\(\) expects null, string given\.$#'
+			identifier: argument.type
+			count: 3
+			path: backend/views/layouts/common.php
+
+		-
+			message: '#^Parameter \#3 \$params of static method yii\\BaseYii\<yii\\web\\IdentityInterface\>\:\:t\(\) expects array, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: backend/views/layouts/common.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/views/sign-in/login.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/views/sign-in/login.php
+
+		-
+			message: '#^Call to method yii\\bootstrap4\\ActiveField\:\:dropDownList\(\) with incorrect case\: dropDownlist$#'
+			identifier: method.nameCase
+			count: 2
+			path: backend/views/sign-in/profile.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: backend/views/sign-in/profile.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/views/sign-in/profile.php
+
+		-
+			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
+			identifier: equal.notAllowed
+			count: 1
+			path: backend/views/site/error.php
+
+		-
+			message: '#^Variable \$exception might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: backend/views/site/error.php
+
+		-
+			message: '#^Variable \$message might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/views/site/error.php
+
+		-
+			message: '#^Variable \$name might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/views/site/error.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/views/site/error.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model common\\models\\TimelineEvent\)\: Unexpected token "\$model", expected type at offset 61 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: backend/views/timeline-event/_item.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/views/timeline-event/_item.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: backend/views/timeline-event/_search.php
+
+		-
+			message: '#^File ends with a trailing whitespace\. This may cause problems when running the code in the web browser\. Remove the closing \?\> mark or remove the whitespace\.$#'
+			identifier: whitespace.fileEnd
+			count: 1
+			path: backend/views/timeline-event/index.php
+
+		-
+			message: '#^Loose comparison via "\!\=" is not allowed\.$#'
+			identifier: notEqual.notAllowed
+			count: 1
+			path: backend/views/timeline-event/index.php
+
+		-
+			message: '#^Offset ''deleted_at'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: backend/views/timeline-event/user/delete.php
+
+		-
+			message: '#^Offset ''public_identity'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: backend/views/timeline-event/user/delete.php
+
+		-
+			message: '#^Offset ''created_at'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: backend/views/timeline-event/user/signup.php
+
+		-
+			message: '#^Offset ''public_identity'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: backend/views/timeline-event/user/signup.php
+
+		-
+			message: '#^Offset ''user_id'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: backend/views/timeline-event/user/signup.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/views/user/_form.php
+
+		-
+			message: '#^Variable \$roles might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/views/user/_form.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 8
+			path: backend/views/user/_search.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/views/user/create.php
+
+		-
+			message: '#^Variable \$roles might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/views/user/create.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/views/user/create.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/views/user/update.php
+
+		-
+			message: '#^Variable \$roles might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/views/user/update.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: backend/views/user/update.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/views/user/view.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: backend/views/user/view.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between ''test'' and ''test'' will always evaluate to false\.$#'
+			identifier: notIdentical.alwaysFalse
+			count: 1
+			path: backend/web/index-test.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, mixed given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: backend/widgets/MainSidebarMenu.php
+
+		-
+			message: '#^Property common\\actions\\SetLocaleAction\:\:\$callback has unknown class common\\actions\\Closure as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: common/actions/SetLocaleAction.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 3
+			path: common/actions/SetLocaleAction.php
+
+		-
+			message: '#^PHPDoc type array of property common\\assets\\AdminLte\:\:\$css is not the same as PHPDoc type array\<array\<mixed\>\|string\> of overridden property yii\\web\\AssetBundle\:\:\$css\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: common/assets/AdminLte.php
+
+		-
+			message: '#^PHPDoc type array of property common\\assets\\AdminLte\:\:\$depends is not the same as PHPDoc type array\<class\-string\> of overridden property yii\\web\\AssetBundle\:\:\$depends\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: common/assets/AdminLte.php
+
+		-
+			message: '#^PHPDoc type array of property common\\assets\\AdminLte\:\:\$js is not the same as PHPDoc type array\<array\<mixed\>\|string\> of overridden property yii\\web\\AssetBundle\:\:\$js\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: common/assets/AdminLte.php
+
+		-
+			message: '#^PHPDoc type string of property common\\assets\\AdminLte\:\:\$sourcePath is not the same as PHPDoc type string\|null of overridden property yii\\web\\AssetBundle\:\:\$sourcePath\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: common/assets/AdminLte.php
+
+		-
+			message: '#^PHPDoc type array of property common\\assets\\Flot\:\:\$depends is not the same as PHPDoc type array\<class\-string\> of overridden property yii\\web\\AssetBundle\:\:\$depends\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: common/assets/Flot.php
+
+		-
+			message: '#^PHPDoc type array of property common\\assets\\Flot\:\:\$js is not the same as PHPDoc type array\<array\<mixed\>\|string\> of overridden property yii\\web\\AssetBundle\:\:\$js\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: common/assets/Flot.php
+
+		-
+			message: '#^PHPDoc type string of property common\\assets\\Flot\:\:\$sourcePath is not the same as PHPDoc type string\|null of overridden property yii\\web\\AssetBundle\:\:\$sourcePath\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: common/assets/Flot.php
+
+		-
+			message: '#^PHPDoc type array of property common\\assets\\JquerySlimScroll\:\:\$depends is not the same as PHPDoc type array\<class\-string\> of overridden property yii\\web\\AssetBundle\:\:\$depends\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: common/assets/JquerySlimScroll.php
+
+		-
+			message: '#^PHPDoc type array of property common\\assets\\JquerySlimScroll\:\:\$js is not the same as PHPDoc type array\<array\<mixed\>\|string\> of overridden property yii\\web\\AssetBundle\:\:\$js\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: common/assets/JquerySlimScroll.php
+
+		-
+			message: '#^PHPDoc type string of property common\\assets\\JquerySlimScroll\:\:\$sourcePath is not the same as PHPDoc type string\|null of overridden property yii\\web\\AssetBundle\:\:\$sourcePath\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: common/assets/JquerySlimScroll.php
+
+		-
+			message: '#^PHPDoc tag @var above a class has no effect\.$#'
+			identifier: varTag.misplaced
+			count: 1
+			path: common/base/MultiModel.php
+
+		-
+			message: '#^Parameter \#1 \$attributeNames \(null\) of method common\\base\\MultiModel\:\:validate\(\) should be contravariant with parameter \$attributeNames \(array\<string\>\|string\|null\) of method yii\\base\\Model\:\:validate\(\)$#'
+			identifier: method.childParameterType
+			count: 1
+			path: common/base/MultiModel.php
+
+		-
+			message: '#^Parameter \#2 \$formName \(string\) of method common\\base\\MultiModel\:\:load\(\) should be contravariant with parameter \$formName \(string\|null\) of method yii\\base\\Model\:\:load\(\)$#'
+			identifier: method.childParameterType
+			count: 1
+			path: common/base/MultiModel.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 2
+			path: common/behaviors/CacheInvalidateBehavior.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\)\: Unexpected token "\\n     ", expected type at offset 15 on line 2$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/behaviors/CacheInvalidateBehavior.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: common/behaviors/CacheInvalidateBehavior.php
+
+		-
+			message: '#^Variable property access on BaseApplication\|ConsoleApplication\|WebApplication\.$#'
+			identifier: property.dynamicName
+			count: 1
+			path: common/behaviors/CacheInvalidateBehavior.php
+
+		-
+			message: '#^Only booleans are allowed in &&, int given on the right side\.$#'
+			identifier: booleanAnd.rightNotBoolean
+			count: 1
+			path: common/behaviors/LocaleBehavior.php
+
+		-
+			message: '#^Parameter \#1 \$command \(common\\commands\\AddToTimelineCommand\) of method common\\commands\\AddToTimelineCommand\:\:handle\(\) should be contravariant with parameter \$command \(mixed\) of method trntv\\bus\\interfaces\\Handler\:\:handle\(\)$#'
+			identifier: method.childParameterType
+			count: 2
+			path: common/commands/AddToTimelineCommand.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, string given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: common/commands/SendEmailCommand.php
+
+		-
+			message: '#^Parameter \#1 \$command \(common\\commands\\SendEmailCommand\) of method common\\commands\\SendEmailCommand\:\:handle\(\) should be contravariant with parameter \$command \(mixed\) of method trntv\\bus\\interfaces\\Handler\:\:handle\(\)$#'
+			identifier: method.childParameterType
+			count: 2
+			path: common/commands/SendEmailCommand.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 2
+			path: common/commands/SendEmailCommand.php
+
+		-
+			message: '#^Call to function in_array\(\) requires parameter \#3 to be true\.$#'
+			identifier: function.strict
+			count: 1
+			path: common/components/keyStorage/FormModel.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: common/components/keyStorage/FormModel.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, mixed given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: common/components/keyStorage/FormModel.php
+
+		-
+			message: '#^PHPDoc tag @var above a class has no effect\.$#'
+			identifier: varTag.misplaced
+			count: 1
+			path: common/components/keyStorage/FormModel.php
+
+		-
+			message: '#^Return type \(array\) of method common\\components\\keyStorage\\FormModel\:\:attributeLabels\(\) should be covariant with return type \(array\<string, string\>\) of method yii\\base\\Model\:\:attributeLabels\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/components/keyStorage/FormModel.php
+
+		-
+			message: '#^Return type \(array\) of method common\\components\\keyStorage\\FormModel\:\:attributes\(\) should be covariant with return type \(array\<string\>\) of method yii\\base\\Model\:\:attributes\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/components/keyStorage/FormModel.php
+
+		-
+			message: '#^Return type \(array\) of method common\\components\\keyStorage\\FormModel\:\:rules\(\) should be covariant with return type \(array\<int, array\<mixed\>\|yii\\validators\\Validator\>\) of method yii\\base\\Model\:\:rules\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/components/keyStorage/FormModel.php
+
+		-
+			message: '#^Access to property \$keys on an unknown class common\\components\\keyStorage\\common\\components\\keyStorage\\FormModel\.$#'
+			identifier: class.notFound
+			count: 1
+			path: common/components/keyStorage/FormWidget.php
+
+		-
+			message: '#^Property common\\components\\keyStorage\\FormWidget\:\:\$model has unknown class common\\components\\keyStorage\\common\\components\\keyStorage\\FormModel as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: common/components/keyStorage/FormWidget.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, mixed given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: common/components/keyStorage/KeyStorage.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, mixed given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: common/components/keyStorage/KeyStorage.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, mixed given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: common/components/keyStorage/KeyStorage.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: common/components/keyStorage/KeyStorage.php
+
+		-
+			message: '#^Call to an undefined method yii\\base\\View\:\:registerAssetBundle\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: common/components/maintenance/Maintenance.php
+
+		-
+			message: '#^Parameter \#1 \$app \(yii\\web\\Application\) of method common\\components\\maintenance\\Maintenance\:\:bootstrap\(\) should be contravariant with parameter \$app \(yii\\base\\Application\) of method yii\\base\\BootstrapInterface\:\:bootstrap\(\)$#'
+			identifier: method.childParameterType
+			count: 1
+			path: common/components/maintenance/Maintenance.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: common/components/maintenance/Maintenance.php
+
+		-
+			message: '#^Parameter \#2 \$value of method yii\\web\\HeaderCollection\:\:set\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/components/maintenance/controllers/MaintenanceController.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: common/components/maintenance/views/layouts/main.php
+
+		-
+			message: '#^PHPDoc tag @var does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: common/components/maintenance/views/layouts/main.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$content string\)\: Unexpected token "\$content", expected type at offset 89 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/components/maintenance/views/layouts/main.php
+
+		-
+			message: '#^Variable \$content might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: common/components/maintenance/views/layouts/main.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: common/components/maintenance/views/layouts/main.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 2
+			path: common/config/base.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: common/config/base.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: common/config/web.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: common/config/web.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, mixed given\.$#'
+			identifier: if.condNotBoolean
+			count: 2
+			path: common/filters/OwnModelAccessFilter.php
+
+		-
+			message: '#^Return type \(mixed\) of method common\\grid\\EnumColumn\:\:getDataCellValue\(\) should be covariant with return type \(string\|null\) of method yii\\grid\\DataColumn\:\:getDataCellValue\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/grid/EnumColumn.php
+
+		-
+			message: '#^Call to an undefined method yii\\base\\Controller\:\:redirect\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: common/helpers.php
+
+		-
+			message: '#^Return type \(bool\|void\) of method m140703_123104_page\:\:down\(\) should be covariant with return type \(bool\) of method yii\\db\\MigrationInterface\:\:down\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/migrations/db/m140703_123104_page.php
+
+		-
+			message: '#^Return type \(bool\|void\) of method m140703_123104_page\:\:up\(\) should be covariant with return type \(bool\) of method yii\\db\\MigrationInterface\:\:up\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/migrations/db/m140703_123104_page.php
+
+		-
+			message: '#^Return type \(bool\|void\) of method m140709_173306_widget_menu\:\:down\(\) should be covariant with return type \(bool\) of method yii\\db\\MigrationInterface\:\:down\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/migrations/db/m140709_173306_widget_menu.php
+
+		-
+			message: '#^Return type \(bool\|void\) of method m140709_173306_widget_menu\:\:up\(\) should be covariant with return type \(bool\) of method yii\\db\\MigrationInterface\:\:up\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/migrations/db/m140709_173306_widget_menu.php
+
+		-
+			message: '#^Return type \(bool\|void\) of method m140709_173333_widget_text\:\:down\(\) should be covariant with return type \(bool\) of method yii\\db\\MigrationInterface\:\:down\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/migrations/db/m140709_173333_widget_text.php
+
+		-
+			message: '#^Return type \(bool\|void\) of method m140805_084745_key_storage_item\:\:down\(\) should be covariant with return type \(bool\) of method yii\\db\\MigrationInterface\:\:down\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/migrations/db/m140805_084745_key_storage_item.php
+
+		-
+			message: '#^Return type \(bool\|void\) of method m150318_213934_file_storage_item\:\:down\(\) should be covariant with return type \(bool\) of method yii\\db\\MigrationInterface\:\:down\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/migrations/db/m150318_213934_file_storage_item.php
+
+		-
+			message: '#^Return type \(bool\|void\) of method m150414_195800_timeline_event\:\:down\(\) should be covariant with return type \(bool\) of method yii\\db\\MigrationInterface\:\:down\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/migrations/db/m150414_195800_timeline_event.php
+
+		-
+			message: '#^Return type \(bool\|void\) of method m150929_074021_article_attachment_order\:\:down\(\) should be covariant with return type \(bool\) of method yii\\db\\MigrationInterface\:\:down\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/migrations/db/m150929_074021_article_attachment_order.php
+
+		-
+			message: '#^Return type \(bool\|void\) of method m150929_074021_article_attachment_order\:\:up\(\) should be covariant with return type \(bool\) of method yii\\db\\MigrationInterface\:\:up\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/migrations/db/m150929_074021_article_attachment_order.php
+
+		-
+			message: '#^Return type \(bool\|void\) of method m160203_095604_user_token\:\:down\(\) should be covariant with return type \(bool\) of method yii\\db\\MigrationInterface\:\:down\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/migrations/db/m160203_095604_user_token.php
+
+		-
+			message: '#^Return type \(bool\|void\) of method m160203_095604_user_token\:\:up\(\) should be covariant with return type \(bool\) of method yii\\db\\MigrationInterface\:\:up\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/migrations/db/m160203_095604_user_token.php
+
+		-
+			message: '#^Method m190130_155645_add_article_slug_index\:\:safeDown\(\) should return mixed but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: common/migrations/db/m190130_155645_add_article_slug_index.php
+
+		-
+			message: '#^Method m190130_155645_add_article_slug_index\:\:safeUp\(\) should return mixed but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: common/migrations/db/m190130_155645_add_article_slug_index.php
+
+		-
+			message: '#^Return type \(bool\|void\) of method m150625_214101_roles\:\:down\(\) should be covariant with return type \(bool\) of method common\\rbac\\Migration\:\:down\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/migrations/rbac/m150625_214101_roles.php
+
+		-
+			message: '#^Return type \(bool\|void\) of method m150625_214101_roles\:\:down\(\) should be covariant with return type \(bool\) of method yii\\db\\MigrationInterface\:\:down\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/migrations/rbac/m150625_214101_roles.php
+
+		-
+			message: '#^Return type \(bool\|void\) of method m150625_214101_roles\:\:up\(\) should be covariant with return type \(bool\) of method common\\rbac\\Migration\:\:up\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/migrations/rbac/m150625_214101_roles.php
+
+		-
+			message: '#^Return type \(bool\|void\) of method m150625_214101_roles\:\:up\(\) should be covariant with return type \(bool\) of method yii\\db\\MigrationInterface\:\:up\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/migrations/rbac/m150625_214101_roles.php
+
+		-
+			message: '#^Method m150625_215624_init_permissions\:\:down\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: common/migrations/rbac/m150625_215624_init_permissions.php
+
+		-
+			message: '#^Method m150625_215624_init_permissions\:\:up\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: common/migrations/rbac/m150625_215624_init_permissions.php
+
+		-
+			message: '#^Method m151223_074604_edit_own_model\:\:down\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: common/migrations/rbac/m151223_074604_edit_own_model.php
+
+		-
+			message: '#^Method m151223_074604_edit_own_model\:\:up\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: common/migrations/rbac/m151223_074604_edit_own_model.php
+
+		-
+			message: '#^Return type \(common\\models\\query\\ArticleQuery\) of method common\\models\\Article\:\:find\(\) should be compatible with return type \(yii\\db\\ActiveQuery\<static\(yii\\db\\ActiveRecord\)\>\) of method yii\\db\\ActiveRecord\:\:find\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/models/Article.php
+
+		-
+			message: '#^Use of constant DATE_ISO8601 is deprecated\.$#'
+			identifier: constant.deprecated
+			count: 1
+			path: common/models/Article.php
+
+		-
+			message: '#^Return type \(common\\models\\query\\ArticleCategoryQuery\) of method common\\models\\ArticleCategory\:\:find\(\) should be compatible with return type \(yii\\db\\ActiveQuery\<static\(yii\\db\\ActiveRecord\)\>\) of method yii\\db\\ActiveRecord\:\:find\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/models/ArticleCategory.php
+
+		-
+			message: '#^Return type \(common\\models\\query\\PageQuery\) of method common\\models\\Page\:\:find\(\) should be compatible with return type \(yii\\db\\ActiveQuery\<static\(yii\\db\\ActiveRecord\)\>\) of method yii\\db\\ActiveRecord\:\:find\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/models/Page.php
+
+		-
+			message: '#^Return type \(array\) of method common\\models\\TimelineEvent\:\:behaviors\(\) should be covariant with return type \(array\<array\{class\: class\-string, \.\.\.\}\|class\-string\>\) of method yii\\base\\Component\:\:behaviors\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/models/TimelineEvent.php
+
+		-
+			message: '#^Return type \(common\\models\\query\\TimelineEventQuery\) of method common\\models\\TimelineEvent\:\:find\(\) should be compatible with return type \(yii\\db\\ActiveQuery\<static\(yii\\db\\ActiveRecord\)\>\) of method yii\\db\\ActiveRecord\:\:find\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/models/TimelineEvent.php
+
+		-
+			message: '#^Call to method common\\models\\UserProfile\:\:getFullName\(\) with incorrect case\: getFullname$#'
+			identifier: method.nameCase
+			count: 2
+			path: common/models/User.php
+
+		-
+			message: '#^Method common\\models\\User\:\:findIdentity\(\) should return yii\\web\\IdentityInterface\|null but returns array\<mixed\>\|yii\\db\\ActiveRecord\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: common/models/User.php
+
+		-
+			message: '#^Method common\\models\\User\:\:findIdentityByAccessToken\(\) should return yii\\web\\IdentityInterface\|null but returns array\<mixed\>\|yii\\db\\ActiveRecord\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: common/models/User.php
+
+		-
+			message: '#^Only booleans are allowed in &&, common\\models\\UserProfile given on the left side\.$#'
+			identifier: booleanAnd.leftNotBoolean
+			count: 1
+			path: common/models/User.php
+
+		-
+			message: '#^Only booleans are allowed in &&, string\|null given on the right side\.$#'
+			identifier: booleanAnd.rightNotBoolean
+			count: 1
+			path: common/models/User.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, string given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: common/models/User.php
+
+		-
+			message: '#^Property common\\models\\UserProfile\:\:\$locale \(int\) does not accept string\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: common/models/User.php
+
+		-
+			message: '#^Return type \(array\) of method common\\models\\User\:\:scenarios\(\) should be covariant with return type \(array\<string, array\<string\>\>\) of method yii\\base\\Model\:\:scenarios\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/models/User.php
+
+		-
+			message: '#^Return type \(common\\models\\query\\UserQuery\) of method common\\models\\User\:\:find\(\) should be compatible with return type \(yii\\db\\ActiveQuery\<static\(yii\\db\\ActiveRecord\)\>\) of method yii\\db\\ActiveRecord\:\:find\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/models/User.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, string given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: common/models/UserProfile.php
+
+		-
+			message: '#^Only booleans are allowed in \|\|, string given on the left side\.$#'
+			identifier: booleanOr.leftNotBoolean
+			count: 1
+			path: common/models/UserProfile.php
+
+		-
+			message: '#^Only booleans are allowed in \|\|, string given on the right side\.$#'
+			identifier: booleanOr.rightNotBoolean
+			count: 1
+			path: common/models/UserProfile.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\)\: Unexpected token "\\n     ", expected type at offset 15 on line 2$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/models/UserProfile.php
+
+		-
+			message: '#^Return type \(array\) of method common\\models\\UserProfile\:\:behaviors\(\) should be covariant with return type \(array\<array\{class\: class\-string, \.\.\.\}\|class\-string\>\) of method yii\\base\\Component\:\:behaviors\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/models/UserProfile.php
+
+		-
+			message: '#^Cannot access property \$user on array\<mixed\>\|yii\\db\\ActiveRecord\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: common/models/UserToken.php
+
+		-
+			message: '#^Method common\\models\\UserToken\:\:use\(\) should return bool\|common\\models\\User but returns null\.$#'
+			identifier: return.type
+			count: 1
+			path: common/models/UserToken.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, int\|null given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 2
+			path: common/models/UserToken.php
+
+		-
+			message: '#^Return type \(array\) of method common\\models\\UserToken\:\:behaviors\(\) should be covariant with return type \(array\<array\{class\: class\-string, \.\.\.\}\|class\-string\>\) of method yii\\base\\Component\:\:behaviors\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/models/UserToken.php
+
+		-
+			message: '#^Return type \(common\\models\\query\\UserTokenQuery\) of method common\\models\\UserToken\:\:find\(\) should be compatible with return type \(yii\\db\\ActiveQuery\<static\(yii\\db\\ActiveRecord\)\>\) of method yii\\db\\ActiveRecord\:\:find\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/models/UserToken.php
+
+		-
+			message: '#^Return type \(array\) of method common\\models\\WidgetCarouselItem\:\:behaviors\(\) should be covariant with return type \(array\<array\{class\: class\-string, \.\.\.\}\|class\-string\>\) of method yii\\base\\Component\:\:behaviors\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/models/WidgetCarouselItem.php
+
+		-
+			message: '#^Return type \(array\) of method common\\models\\WidgetCarouselItem\:\:scenarios\(\) should be covariant with return type \(array\<string, array\<string\>\>\) of method yii\\base\\Model\:\:scenarios\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: common/models/WidgetCarouselItem.php
+
+		-
+			message: '#^Method common\\rbac\\Migration\:\:down\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: common/rbac/Migration.php
+
+		-
+			message: '#^Method common\\rbac\\Migration\:\:up\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: common/rbac/Migration.php
+
+		-
+			message: '#^Only booleans are allowed in &&, int given on the left side\.$#'
+			identifier: booleanAnd.leftNotBoolean
+			count: 1
+			path: common/rbac/rule/OwnModelRule.php
+
+		-
+			message: '#^Parameter \#1 \$user \(int\) of method common\\rbac\\rule\\OwnModelRule\:\:execute\(\) should be contravariant with parameter \$user \(int\|string\) of method yii\\rbac\\Rule\:\:execute\(\)$#'
+			identifier: method.childParameterType
+			count: 1
+			path: common/rbac/rule/OwnModelRule.php
+
+		-
+			message: '#^Variable \$className might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: common/rbac/views/migration.php
+
+		-
+			message: '#^Method common\\validators\\JsonValidator\:\:validateValue\(\) should return array\|null but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: common/validators/JsonValidator.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, mixed given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: common/validators/JsonValidator.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: common/widgets/DbCarousel.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, string given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: common/widgets/DbCarousel.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, string given\.$#'
+			identifier: if.condNotBoolean
+			count: 3
+			path: common/widgets/DbCarousel.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$item \\common\\models\\WidgetCarouselItem\)\: Unexpected token "\$item", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/widgets/DbCarousel.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\)\: Unexpected token "\\n     ", expected type at offset 15 on line 2$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/widgets/DbCarousel.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, common\\models\\WidgetMenu\|null given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: common/widgets/DbMenu.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, mixed given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: common/widgets/DbText.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, common\\models\\WidgetText\|null given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: common/widgets/DbText.php
+
+		-
+			message: '#^Access to property \$word on an unknown class console\\controllers\\Faker\\Factory\.$#'
+			identifier: class.notFound
+			count: 2
+			path: console/controllers/AppController.php
+
+		-
+			message: '#^Call to method realText\(\) on an unknown class console\\controllers\\Faker\\Factory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: console/controllers/AppController.php
+
+		-
+			message: '#^Call to method text\(\) on an unknown class console\\controllers\\Faker\\Factory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: console/controllers/AppController.php
+
+		-
+			message: '#^Cannot access property \$id on array\<mixed\>\|yii\\db\\ActiveRecord\.$#'
+			identifier: property.nonObject
+			count: 4
+			path: console/controllers/AppController.php
+
+		-
+			message: '#^Method console\\controllers\\AppController\:\:actionDemoData\(\) with return type void returns int but should not return anything\.$#'
+			identifier: return.void
+			count: 2
+			path: console/controllers/AppController.php
+
+		-
+			message: '#^Method console\\controllers\\AppController\:\:addArticles\(\) with return type void returns int but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: console/controllers/AppController.php
+
+		-
+			message: '#^Parameter \#2 \$factory of method console\\controllers\\AppController\:\:addArticleCategories\(\) expects console\\controllers\\Faker\\Factory, Faker\\Generator given\.$#'
+			identifier: argument.type
+			count: 1
+			path: console/controllers/AppController.php
+
+		-
+			message: '#^Parameter \#2 \$factory of method console\\controllers\\AppController\:\:addArticles\(\) expects console\\controllers\\Faker\\Factory, Faker\\Generator given\.$#'
+			identifier: argument.type
+			count: 1
+			path: console/controllers/AppController.php
+
+		-
+			message: '#^Parameter \$factory of method console\\controllers\\AppController\:\:addArticleCategories\(\) has invalid type console\\controllers\\Faker\\Factory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: console/controllers/AppController.php
+
+		-
+			message: '#^Parameter \$factory of method console\\controllers\\AppController\:\:addArticles\(\) has invalid type console\\controllers\\Faker\\Factory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: console/controllers/AppController.php
+
+		-
+			message: '#^Call to function array_search\(\) requires parameter \#3 to be set\.$#'
+			identifier: function.strict
+			count: 1
+			path: console/controllers/ExtendedMessageController.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: console/controllers/ExtendedMessageController.php
+
+		-
+			message: '#^Loose comparison via "\!\=" is not allowed\.$#'
+			identifier: notEqual.notAllowed
+			count: 1
+			path: console/controllers/ExtendedMessageController.php
+
+		-
+			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
+			identifier: equal.notAllowed
+			count: 3
+			path: console/controllers/ExtendedMessageController.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, mixed given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: console/controllers/ExtendedMessageController.php
+
+		-
+			message: '#^Parameter \#1 \$alias of static method yii\\BaseYii\<yii\\web\\IdentityInterface\>\:\:getAlias\(\) expects string, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: console/controllers/ExtendedMessageController.php
+
+		-
+			message: '#^Parameter \#4 \$language of static method yii\\BaseYii\<yii\\web\\IdentityInterface\>\:\:t\(\) expects string\|null, true given\.$#'
+			identifier: argument.type
+			count: 1
+			path: console/controllers/ExtendedMessageController.php
+
+		-
+			message: '#^Variable \$translator might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: console/controllers/ExtendedMessageController.php
+
+		-
+			message: '#^Return type \(common\\rbac\\Migration\) of method console\\controllers\\RbacMigrateController\:\:createMigration\(\) should be compatible with return type \(yii\\db\\Migration\) of method yii\\console\\controllers\\MigrateController\<yii\\console\\Application\>\:\:createMigration\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: console/controllers/RbacMigrateController.php
+
+		-
+			message: '#^PHPDoc type array of property frontend\\assets\\FrontendAsset\:\:\$css is not the same as PHPDoc type array\<array\<mixed\>\|string\> of overridden property yii\\web\\AssetBundle\:\:\$css\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: frontend/assets/FrontendAsset.php
+
+		-
+			message: '#^PHPDoc type array of property frontend\\assets\\FrontendAsset\:\:\$depends is not the same as PHPDoc type array\<class\-string\> of overridden property yii\\web\\AssetBundle\:\:\$depends\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: frontend/assets/FrontendAsset.php
+
+		-
+			message: '#^PHPDoc type array of property frontend\\assets\\FrontendAsset\:\:\$js is not the same as PHPDoc type array\<array\<mixed\>\|string\> of overridden property yii\\web\\AssetBundle\:\:\$js\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: frontend/assets/FrontendAsset.php
+
+		-
+			message: '#^PHPDoc type string of property frontend\\assets\\FrontendAsset\:\:\$sourcePath is not the same as PHPDoc type string\|null of overridden property yii\\web\\AssetBundle\:\:\$sourcePath\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: frontend/assets/FrontendAsset.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: frontend/config/_cache.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: frontend/config/web.php
+
+		-
+			message: '#^Cannot access property \$view on array\<mixed\>\|yii\\db\\ActiveRecord\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: frontend/controllers/ArticleController.php
+
+		-
+			message: '#^Method frontend\\controllers\\ArticleController\:\:actionAttachmentDownload\(\) should return string but returns yii\\web\\Response\.$#'
+			identifier: return.type
+			count: 1
+			path: frontend/controllers/ArticleController.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, array\<mixed\>\|yii\\db\\ActiveRecord\|null given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: frontend/controllers/ArticleController.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, common\\models\\ArticleAttachment\|null given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: frontend/controllers/ArticleController.php
+
+		-
+			message: '#^Property yii\\data\\BaseDataProvider\:\:\$pagination \(yii\\data\\Pagination\|false\) does not accept array\{pageSize\: 3\}\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: frontend/controllers/ArticleController.php
+
+		-
+			message: '#^Property yii\\data\\BaseDataProvider\:\:\$sort \(bool\|yii\\data\\Sort\) does not accept array\<string, array\<string, int\>\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: frontend/controllers/ArticleController.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: frontend/controllers/ArticleController.php
+
+		-
+			message: '#^Cannot access property \$view on array\<mixed\>\|yii\\db\\ActiveRecord\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: frontend/controllers/PageController.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, array\<mixed\>\|yii\\db\\ActiveRecord\|null given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: frontend/controllers/PageController.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: frontend/controllers/PageController.php
+
+		-
+			message: '#^Return type \(array\) of method frontend\\controllers\\SiteController\:\:behaviors\(\) should be covariant with return type \(array\<array\{class\: class\-string, \.\.\.\}\|class\-string\>\) of method yii\\base\\Component\:\:behaviors\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: frontend/controllers/SiteController.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: frontend/controllers/SiteController.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: frontend/mail/activation.php
+
+		-
+			message: '#^PHPDoc tag @var does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: frontend/mail/activation.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$url \\common\\models\\User\)\: Unexpected token "\$url", expected type at offset 40 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: frontend/mail/activation.php
+
+		-
+			message: '#^Variable \$url might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: frontend/mail/activation.php
+
+		-
+			message: '#^Variable \$content might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: frontend/mail/layouts/html.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: frontend/mail/layouts/html.php
+
+		-
+			message: '#^Variable \$content might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: frontend/mail/layouts/text.php
+
+		-
+			message: '#^Variable \$password might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: frontend/mail/oauth_welcome.php
+
+		-
+			message: '#^Variable \$user might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: frontend/mail/oauth_welcome.php
+
+		-
+			message: '#^Variable \$token might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: frontend/mail/passwordResetToken.php
+
+		-
+			message: '#^Variable \$user might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: frontend/mail/passwordResetToken.php
+
+		-
+			message: '#^Return type \(array\) of method frontend\\models\\ContactForm\:\:attributeLabels\(\) should be covariant with return type \(array\<string, string\>\) of method yii\\base\\Model\:\:attributeLabels\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: frontend/models/ContactForm.php
+
+		-
+			message: '#^Return type \(array\) of method frontend\\models\\ContactForm\:\:rules\(\) should be covariant with return type \(array\<int, array\<mixed\>\|yii\\validators\\Validator\>\) of method yii\\base\\Model\:\:rules\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: frontend/models/ContactForm.php
+
+		-
+			message: '#^PHPDoc type string of property frontend\\modules\\user\\Module\:\:\$controllerNamespace is not the same as PHPDoc type string\|null of overridden property yii\\base\\Module\:\:\$controllerNamespace\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: frontend/modules/user/Module.php
+
+		-
+			message: '#^Access to an undefined property yii\\base\\Model\:\:\$locale\.$#'
+			identifier: property.notFound
+			count: 1
+			path: frontend/modules/user/controllers/DefaultController.php
+
+		-
+			message: '#^Return type \(array\) of method frontend\\modules\\user\\controllers\\DefaultController\:\:actions\(\) should be covariant with return type \(array\<array\{class\: class\-string, \.\.\.\}\|class\-string\>\) of method yii\\base\\Controller\<yii\\base\\Module\>\:\:actions\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: frontend/modules/user/controllers/DefaultController.php
+
+		-
+			message: '#^Return type \(array\) of method frontend\\modules\\user\\controllers\\DefaultController\:\:behaviors\(\) should be covariant with return type \(array\<array\{class\: class\-string, \.\.\.\}\|class\-string\>\) of method yii\\base\\Component\:\:behaviors\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: frontend/modules/user/controllers/DefaultController.php
+
+		-
+			message: '#^Access to an undefined property yii\\base\\Module\:\:\$enableLoginByPass\.$#'
+			identifier: property.notFound
+			count: 1
+			path: frontend/modules/user/controllers/SignInController.php
+
+		-
+			message: '#^Call to an undefined method yii\\base\\Controller\:\:redirect\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: frontend/modules/user/controllers/SignInController.php
+
+		-
+			message: '#^Cannot access property \$user on array\<mixed\>\|yii\\db\\ActiveRecord\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: frontend/modules/user/controllers/SignInController.php
+
+		-
+			message: '#^Only booleans are allowed in &&, int\|string\|null given on the right side\.$#'
+			identifier: booleanAnd.rightNotBoolean
+			count: 1
+			path: frontend/modules/user/controllers/SignInController.php
+
+		-
+			message: '#^Only booleans are allowed in &&, mixed given on the left side\.$#'
+			identifier: booleanAnd.leftNotBoolean
+			count: 1
+			path: frontend/modules/user/controllers/SignInController.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, array\<mixed\>\|yii\\db\\ActiveRecord\|null given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 2
+			path: frontend/modules/user/controllers/SignInController.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, common\\models\\User\|null given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: frontend/modules/user/controllers/SignInController.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, mixed given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: frontend/modules/user/controllers/SignInController.php
+
+		-
+			message: '#^Parameter \#1 \$identity of method yii\\web\\User\<yii\\web\\IdentityInterface\>\:\:login\(\) expects yii\\web\\IdentityInterface, array\<mixed\>\|yii\\db\\ActiveRecord given\.$#'
+			identifier: argument.type
+			count: 1
+			path: frontend/modules/user/controllers/SignInController.php
+
+		-
+			message: '#^Return type \(array\) of method frontend\\modules\\user\\controllers\\SignInController\:\:actions\(\) should be covariant with return type \(array\<array\{class\: class\-string, \.\.\.\}\|class\-string\>\) of method yii\\base\\Controller\<yii\\base\\Module\>\:\:actions\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: frontend/modules/user/controllers/SignInController.php
+
+		-
+			message: '#^Return type \(array\) of method frontend\\modules\\user\\controllers\\SignInController\:\:behaviors\(\) should be covariant with return type \(array\<array\{class\: class\-string, \.\.\.\}\|class\-string\>\) of method yii\\base\\Component\:\:behaviors\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: frontend/modules/user/controllers/SignInController.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: frontend/modules/user/models/AccountForm.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, string given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: frontend/modules/user/models/AccountForm.php
+
+		-
+			message: '#^Return type \(array\) of method frontend\\modules\\user\\models\\AccountForm\:\:attributeLabels\(\) should be covariant with return type \(array\<string, string\>\) of method yii\\base\\Model\:\:attributeLabels\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: frontend/modules/user/models/AccountForm.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, common\\models\\User\|null given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: frontend/modules/user/models/LoginForm.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, common\\models\\User\|null given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: frontend/modules/user/models/PasswordResetRequestForm.php
+
+		-
+			message: '#^Return type \(array\) of method frontend\\modules\\user\\models\\PasswordResetRequestForm\:\:attributeLabels\(\) should be covariant with return type \(array\<string, string\>\) of method yii\\base\\Model\:\:attributeLabels\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: frontend/modules/user/models/PasswordResetRequestForm.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, common\\models\\User\|null given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: frontend/modules/user/models/ResendEmailForm.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$token$#'
+			identifier: parameter.notFound
+			count: 1
+			path: frontend/modules/user/models/ResendEmailForm.php
+
+		-
+			message: '#^Return type \(array\) of method frontend\\modules\\user\\models\\ResendEmailForm\:\:attributeLabels\(\) should be covariant with return type \(array\<string, string\>\) of method yii\\base\\Model\:\:attributeLabels\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: frontend/modules/user/models/ResendEmailForm.php
+
+		-
+			message: '#^Access to property \$user on an unknown class frontend\\modules\\user\\models\\common\\models\\UserToken\.$#'
+			identifier: class.notFound
+			count: 1
+			path: frontend/modules/user/models/ResetPasswordForm.php
+
+		-
+			message: '#^Call to method delete\(\) on an unknown class frontend\\modules\\user\\models\\common\\models\\UserToken\.$#'
+			identifier: class.notFound
+			count: 1
+			path: frontend/modules/user/models/ResetPasswordForm.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: frontend/modules/user/models/ResetPasswordForm.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, array\<mixed\>\|yii\\db\\ActiveRecord\|null given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: frontend/modules/user/models/ResetPasswordForm.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\)\: Unexpected token "\\n     ", expected type at offset 15 on line 2$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: frontend/modules/user/models/ResetPasswordForm.php
+
+		-
+			message: '#^Property frontend\\modules\\user\\models\\ResetPasswordForm\:\:\$token \(frontend\\modules\\user\\models\\common\\models\\UserToken\) does not accept array\<mixed\>\|yii\\db\\ActiveRecord\|null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: frontend/modules/user/models/ResetPasswordForm.php
+
+		-
+			message: '#^Property frontend\\modules\\user\\models\\ResetPasswordForm\:\:\$token has unknown class frontend\\modules\\user\\models\\common\\models\\UserToken as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: frontend/modules/user/models/ResetPasswordForm.php
+
+		-
+			message: '#^Return type \(array\) of method frontend\\modules\\user\\models\\ResetPasswordForm\:\:attributeLabels\(\) should be covariant with return type \(array\<string, string\>\) of method yii\\base\\Model\:\:attributeLabels\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: frontend/modules/user/models/ResetPasswordForm.php
+
+		-
+			message: '#^Variable \$tokenModel in PHPDoc tag @var does not exist\.$#'
+			identifier: varTag.variableNotFound
+			count: 1
+			path: frontend/modules/user/models/ResetPasswordForm.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, frontend\\modules\\user\\Module given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: frontend/modules/user/models/SignupForm.php
+
+		-
+			message: '#^Return type \(array\) of method frontend\\modules\\user\\models\\SignupForm\:\:attributeLabels\(\) should be covariant with return type \(array\<string, string\>\) of method yii\\base\\Model\:\:attributeLabels\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: frontend/modules/user/models/SignupForm.php
+
+		-
+			message: '#^Call to method yii\\bootstrap4\\ActiveField\:\:dropDownList\(\) with incorrect case\: dropDownlist$#'
+			identifier: method.nameCase
+			count: 2
+			path: frontend/modules/user/views/default/index.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 10
+			path: frontend/modules/user/views/default/index.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: frontend/modules/user/views/default/index.php
+
+		-
+			message: '#^Access to an undefined property yii\\base\\Module\:\:\$shouldBeActivated\.$#'
+			identifier: property.notFound
+			count: 1
+			path: frontend/modules/user/views/sign-in/login.php
+
+		-
+			message: '#^Call to function date\(\) with incorrect case\: Date$#'
+			identifier: function.nameCase
+			count: 1
+			path: frontend/views/article/_archive.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, int\<0, max\> given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: frontend/views/article/_archive.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, int\<0, max\> given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: frontend/views/article/_categories.php
+
+		-
+			message: '#^Call to method createSignedUrl\(\) on an unknown class trntv\\glide\\components\\Glide\.$#'
+			identifier: class.notFound
+			count: 1
+			path: frontend/views/article/_item.php
+
+		-
+			message: '#^PHPDoc tag @var contains unresolvable type\.$#'
+			identifier: varTag.unresolvableType
+			count: 1
+			path: frontend/views/article/_item.php
+
+		-
+			message: '#^PHPDoc tag @var does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: frontend/views/article/_item.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$model common\\models\\Article\)\: Unexpected token "\$model", expected type at offset 39 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: frontend/views/article/_item.php
+
+		-
+			message: '#^Variable \$model might not be defined\.$#'
+			identifier: variable.undefined
+			count: 10
+			path: frontend/views/article/_item.php
+
+		-
+			message: '#^Call to method createSignedUrl\(\) on an unknown class trntv\\glide\\components\\Glide\.$#'
+			identifier: class.notFound
+			count: 1
+			path: frontend/views/article/view.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: frontend/views/article/view.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, string given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: frontend/views/article/view.php
+
+		-
+			message: '''
+				#^Call to deprecated method powered\(\) of class yii\\BaseYii\:
+				since 2\.0\.14, this method will be removed in 2\.1\.0\.$#
+			'''
+			identifier: staticMethod.deprecated
+			count: 1
+			path: frontend/views/layouts/base.php
+
+		-
+			message: '#^Call to method yii\\widgets\\ActiveField\:\:textarea\(\) with incorrect case\: textArea$#'
+			identifier: method.nameCase
+			count: 1
+			path: frontend/views/site/contact.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$form contains unknown class yii\\bootstrap\\ActiveForm\.$#'
+			identifier: class.notFound
+			count: 1
+			path: frontend/views/site/contact.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between ''test'' and ''test'' will always evaluate to false\.$#'
+			identifier: notIdentical.alwaysFalse
+			count: 1
+			path: frontend/web/index-test.php
+
+		-
+			message: '#^Constant YII_APP_BASE_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: tests/api/_bootstrap.php
+
+		-
+			message: '#^PHPDoc tag @throws with type tests\\api\\_generated\\ModuleException is not subtype of Throwable$#'
+			identifier: throws.notThrowable
+			count: 1
+			path: tests/api/_support/FunctionalTester.php
+
+		-
+			message: '#^Constant YII_APP_BASE_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: tests/backend/_bootstrap.php
+
+		-
+			message: '#^PHPDoc tag @throws with type tests\\backend\\_generated\\ModuleException is not subtype of Throwable$#'
+			identifier: throws.notThrowable
+			count: 1
+			path: tests/backend/_support/AcceptanceTester.php
+
+		-
+			message: '#^PHPDoc tag @throws with type tests\\backend\\_generated\\ModuleException is not subtype of Throwable$#'
+			identifier: throws.notThrowable
+			count: 1
+			path: tests/backend/_support/FunctionalTester.php
+
+		-
+			message: '#^Call to function method_exists\(\) with tests\\backend\\AcceptanceTester and ''wait'' will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 3
+			path: tests/backend/acceptance/LoginCept.php
+
+		-
+			message: '#^Variable \$scenario might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: tests/backend/acceptance/LoginCept.php
+
+		-
+			message: '#^Variable \$scenario might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: tests/backend/functional/LoginCept.php
+
+		-
+			message: '#^Constant YII_APP_BASE_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: tests/common/_bootstrap.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, mixed given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: tests/common/_support/FixtureHelper.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$faker \\Faker\\Generator\)\: Unexpected token "\$faker", expected type at offset 12 on line 2$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: tests/common/templates/fixtures/user.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$index integer\)\: Unexpected token "\$index", expected type at offset 44 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: tests/common/templates/fixtures/user.php
+
+		-
+			message: '#^Variable \$faker might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: tests/common/templates/fixtures/user.php
+
+		-
+			message: '#^Variable \$index might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: tests/common/templates/fixtures/user.php
+
+		-
+			message: '#^Dynamic call to static method PHPUnit\\Framework\\Assert\:\:assertEquals\(\)\.$#'
+			identifier: staticMethod.dynamicCall
+			count: 2
+			path: tests/common/unit/KeyStorageTest.php
+
+		-
+			message: '#^Dynamic call to static method PHPUnit\\Framework\\Assert\:\:assertFalse\(\)\.$#'
+			identifier: staticMethod.dynamicCall
+			count: 2
+			path: tests/common/unit/KeyStorageTest.php
+
+		-
+			message: '#^Dynamic call to static method PHPUnit\\Framework\\Assert\:\:assertNull\(\)\.$#'
+			identifier: staticMethod.dynamicCall
+			count: 1
+			path: tests/common/unit/KeyStorageTest.php
+
+		-
+			message: '#^Dynamic call to static method PHPUnit\\Framework\\Assert\:\:assertTrue\(\)\.$#'
+			identifier: staticMethod.dynamicCall
+			count: 1
+			path: tests/common/unit/KeyStorageTest.php
+
+		-
+			message: '#^Dynamic call to static method PHPUnit\\Framework\\Assert\:\:assertTrue\(\)\.$#'
+			identifier: staticMethod.dynamicCall
+			count: 3
+			path: tests/common/unit/UserTest.php
+
+		-
+			message: '#^Property tests\\common\\unit\\UserTest\:\:\$tester has unknown class tests\\common\\unit\\tests\\common\\UnitTester as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: tests/common/unit/UserTest.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between ''\<p\>xss;\</p\>'' and ''&lt;p&gt;xss;&lt;/p…'' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: tests/common/unit/UserTest.php
+
+		-
+			message: '#^Constant YII_APP_BASE_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: tests/config/api/functional.php
+
+		-
+			message: '#^Constant YII_APP_BASE_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: tests/config/backend/functional.php
+
+		-
+			message: '#^Constant YII_APP_BASE_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: tests/config/backend/unit.php
+
+		-
+			message: '#^Constant YII_APP_BASE_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: tests/config/common/unit.php
+
+		-
+			message: '#^Constant YII_APP_BASE_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: tests/config/console/unit.php
+
+		-
+			message: '#^Constant YII_APP_BASE_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: tests/config/frontend/functional.php
+
+		-
+			message: '#^Constant YII_APP_BASE_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: tests/config/frontend/unit.php
+
+		-
+			message: '#^Constant YII_APP_BASE_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: tests/console/_bootstrap.php
+
+		-
+			message: '#^PHPDoc tag @throws with type tests\\console\\_generated\\ModuleException is not subtype of Throwable$#'
+			identifier: throws.notThrowable
+			count: 1
+			path: tests/console/_support/UnitTester.php
+
+		-
+			message: '#^Constant YII_APP_BASE_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: tests/frontend/_bootstrap.php
+
+		-
+			message: '#^PHPDoc tag @throws with type tests\\frontend\\_generated\\ModuleException is not subtype of Throwable$#'
+			identifier: throws.notThrowable
+			count: 1
+			path: tests/frontend/_support/AcceptanceTester.php
+
+		-
+			message: '#^PHPDoc tag @throws with type tests\\frontend\\_generated\\ModuleException is not subtype of Throwable$#'
+			identifier: throws.notThrowable
+			count: 1
+			path: tests/frontend/_support/FunctionalTester.php
+
+		-
+			message: '#^Variable \$scenario might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: tests/frontend/acceptance/HomeCept.php
+
+		-
+			message: '#^Variable \$scenario might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: tests/frontend/acceptance/LoginCept.php
+
+		-
+			message: '#^Variable \$scenario might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: tests/frontend/functional/HomeCept.php
+
+		-
+			message: '#^Variable \$scenario might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: tests/frontend/functional/LoginCept.php

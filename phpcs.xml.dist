@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<ruleset name="Yii2 Starter Kit">
+    <description>Coding standard for the Yii2 Starter Kit, based on Yii's official Yii2 ruleset.</description>
+
+    <rule ref="Yii2"/>
+
+    <file>api</file>
+    <file>backend</file>
+    <file>common</file>
+    <file>console</file>
+    <file>frontend</file>
+    <file>storage</file>
+    <file>tests</file>
+
+    <exclude-pattern>*/runtime/*</exclude-pattern>
+    <exclude-pattern>*/web/bundle/*</exclude-pattern>
+    <exclude-pattern>backend/views/_gii/templates/*</exclude-pattern>
+    <exclude-pattern>tests/_output/*</exclude-pattern>
+    <exclude-pattern>tests/_data/*</exclude-pattern>
+</ruleset>

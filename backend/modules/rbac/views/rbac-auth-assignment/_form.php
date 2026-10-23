@@ -7,9 +7,9 @@ use common\models\User;
 use backend\modules\rbac\models\RbacAuthItem;
 use rmrevin\yii\fontawesome\FAS;
 
-/* @var $this yii\web\View */
-/* @var $model backend\modules\rbac\models\RbacAuthAssignment */
-/* @var $form yii\bootstrap5\ActiveForm */
+/** @var yii\web\View $this */
+/** @var backend\modules\rbac\models\RbacAuthAssignment $model */
+/** @var yii\bootstrap5\ActiveForm $form */
 ?>
 
 <?php $form = ActiveForm::begin([

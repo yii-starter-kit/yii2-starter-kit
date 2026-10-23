@@ -2,7 +2,7 @@
 
 use tests\frontend\AcceptanceTester;
 
-/* @var $scenario Codeception\Scenario */
+/** @var Codeception\Scenario $scenario */
 
 $I = new AcceptanceTester($scenario);
 $I->wantTo('ensure that home page works');

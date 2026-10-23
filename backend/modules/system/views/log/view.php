@@ -4,8 +4,8 @@ use yii\helpers\Html;
 use yii\widgets\DetailView;
 
 /**
- * @var $this  yii\web\View
- * @var $model backend\modules\system\models\SystemLog
+ * @var yii\web\View $this
+ * @var backend\modules\system\models\SystemLog $model
  */
 
 $this->title = Yii::t('backend', 'Error #{id}', ['id' => $model->id]);

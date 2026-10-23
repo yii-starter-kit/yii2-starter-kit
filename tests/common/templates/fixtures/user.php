@@ -1,7 +1,7 @@
 <?php
 /**
- * @var $faker \Faker\Generator
- * @var $index integer
+ * @var \Faker\Generator $faker
+ * @var integer $index
  */
 
 $security = Yii::$app->getSecurity();

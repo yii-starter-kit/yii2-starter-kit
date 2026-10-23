@@ -6,9 +6,9 @@ use yii\helpers\ArrayHelper;
 use backend\modules\rbac\models\RbacAuthItem;
 use rmrevin\yii\fontawesome\FAS;
 
-/* @var $this yii\web\View */
-/* @var $model backend\modules\rbac\models\RbacAuthItemChild */
-/* @var $form yii\widgets\ActiveForm */
+/** @var yii\web\View $this */
+/** @var backend\modules\rbac\models\RbacAuthItemChild $model */
+/** @var yii\widgets\ActiveForm $form */
 ?>
 
 <?php $form = ActiveForm::begin([

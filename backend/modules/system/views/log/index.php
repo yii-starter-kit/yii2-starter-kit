@@ -6,9 +6,9 @@ use yii\helpers\Html;
 use rmrevin\yii\fontawesome\FAS;
 
 /**
- * @var $this         yii\web\View
- * @var $searchModel  backend\modules\system\models\search\SystemLogSearch
- * @var $dataProvider yii\data\ActiveDataProvider
+ * @var yii\web\View $this
+ * @var backend\modules\system\models\search\SystemLogSearch $searchModel
+ * @var yii\data\ActiveDataProvider $dataProvider
  */
 
 $this->title = Yii::t('backend', 'System Logs');

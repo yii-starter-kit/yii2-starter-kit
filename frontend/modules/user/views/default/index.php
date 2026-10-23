@@ -4,9 +4,9 @@ use trntv\filekit\widget\Upload;
 use yii\helpers\Html;
 use yii\bootstrap5\ActiveForm;
 
-/* @var $this yii\web\View */
-/* @var $model common\base\MultiModel */
-/* @var $form yii\bootstrap5\ActiveForm */
+/** @var yii\web\View $this */
+/** @var common\base\MultiModel $model */
+/** @var yii\bootstrap5\ActiveForm $form */
 
 $this->title = Yii::t('frontend', 'User Settings')
 ?>

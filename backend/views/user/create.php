@@ -1,7 +1,7 @@
 <?php
-/* @var $this yii\web\View */
-/* @var $model backend\models\UserForm */
-/* @var $roles yii\rbac\Role[] */
+/** @var yii\web\View $this */
+/** @var backend\models\UserForm $model */
+/** @var yii\rbac\Role[] $roles */
 $this->title = Yii::t('backend', 'Create {modelClass}', [
     'modelClass' => 'User',
 ]);

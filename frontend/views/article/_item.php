@@ -1,7 +1,7 @@
 <?php
 /**
- * @var $this yii\web\View
- * @var $model common\models\Article
+ * @var yii\web\View $this
+ * @var common\models\Article $model
  */
 use yii\helpers\Html;
 use yii\helpers\HtmlPurifier;

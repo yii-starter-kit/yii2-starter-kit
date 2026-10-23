@@ -2,7 +2,7 @@
 
 use tests\frontend\FunctionalTester;
 
-/* @var $scenario Codeception\Scenario */
+/** @var Codeception\Scenario $scenario */
 
 $I = new FunctionalTester($scenario);
 $I->wantTo('ensure that home page works');

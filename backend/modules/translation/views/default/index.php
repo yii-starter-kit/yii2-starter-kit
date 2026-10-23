@@ -5,11 +5,11 @@ use yii\grid\GridView;
 use yii\helpers\ArrayHelper;
 
 /**
- * @var $this               yii\web\View
- * @var $searchModel        backend\modules\translation\models\search\SourceSearch
- * @var $dataProvider       yii\data\ActiveDataProvider
- * @var $model              \common\base\MultiModel
- * @var $languages          array
+ * @var yii\web\View $this
+ * @var backend\modules\translation\models\search\SourceSearch $searchModel
+ * @var yii\data\ActiveDataProvider $dataProvider
+ * @var \common\base\MultiModel $model
+ * @var array $languages
  */
 
 $this->title = Yii::t('backend', 'Translation');

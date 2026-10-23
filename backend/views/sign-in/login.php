@@ -2,9 +2,9 @@
 use yii\helpers\Html;
 use yii\bootstrap5\ActiveForm;
 
-/* @var $this yii\web\View */
-/* @var $form yii\bootstrap5\ActiveForm */
-/* @var $model \backend\models\LoginForm */
+/** @var yii\web\View $this */
+/** @var yii\bootstrap5\ActiveForm $form */
+/** @var \backend\models\LoginForm $model */
 
 $this->title = Yii::t('backend', 'Sign In');
 $this->params['breadcrumbs'][] = $this->title;

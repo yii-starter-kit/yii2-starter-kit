@@ -1,8 +1,8 @@
 <?php
 /**
- * @var $this     yii\web\View
- * @var $model    common\models\WidgetCarouselItem
- * @var $carousel common\models\WidgetCarousel
+ * @var yii\web\View $this
+ * @var common\models\WidgetCarouselItem $model
+ * @var common\models\WidgetCarousel $carousel
  */
 
 $this->title = Yii::t('backend', 'Create {modelClass}', [

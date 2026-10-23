@@ -1,9 +1,9 @@
 <?php
 
 /**
- * @var $this      yii\web\View
- * @var $model     \common\base\MultiModel
- * @var $languages array
+ * @var yii\web\View $this
+ * @var \common\base\MultiModel $model
+ * @var array $languages
  */
 
 $this->title = Yii::t('backend', 'Update {modelClass}: ', [

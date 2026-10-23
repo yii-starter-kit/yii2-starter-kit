@@ -7,7 +7,8 @@ use common\components\keyStorage\FormWidget;
 use rmrevin\yii\fontawesome\FAS;
 
 /**
- * @var $model \common\components\keyStorage\FormModel
+ * @var \yii\web\View $this
+ * @var \common\components\keyStorage\FormModel $model
  */
 
 $this->title = Yii::t('backend', 'Application settings');

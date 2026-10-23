@@ -1,7 +1,7 @@
 <?php
 /**
- * @var $this \yii\web\View
- * @var $url \common\models\User
+ * @var \yii\web\View $this
+ * @var string $url the absolute activation URL
  */
 ?>
 <?php echo Yii::t('frontend', 'Your activation link: {url}', ['url' => Yii::$app->formatter->asUrl($url)]) ?>

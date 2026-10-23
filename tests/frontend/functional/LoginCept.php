@@ -3,7 +3,7 @@
 use tests\frontend\_pages\LoginPage;
 use tests\frontend\FunctionalTester;
 
-/* @var $scenario Codeception\Scenario */
+/** @var Codeception\Scenario $scenario */
 
 $I = new FunctionalTester($scenario);
 $I->wantTo('ensure login page works');

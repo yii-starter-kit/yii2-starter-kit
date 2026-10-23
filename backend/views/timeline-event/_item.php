@@ -1,7 +1,7 @@
 <?php
 /**
  * @author Eugene Terentev <eugene@terentev.net>
- * @var $model common\models\TimelineEvent
+ * @var common\models\TimelineEvent $model
  */
 
 use yii\helpers\Html;

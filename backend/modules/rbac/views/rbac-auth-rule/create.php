@@ -1,7 +1,7 @@
 <?php
 
-/* @var $this yii\web\View */
-/* @var $model backend\modules\rbac\models\RbacAuthRule */
+/** @var yii\web\View $this */
+/** @var backend\modules\rbac\models\RbacAuthRule $model */
 
 $this->title = Yii::t('frontend', 'Create Rule');
 $this->params['breadcrumbs'][] = ['label' => Yii::t('frontend', 'Rules'), 'url' => ['index']];

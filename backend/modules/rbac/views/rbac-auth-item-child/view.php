@@ -3,8 +3,8 @@
 use yii\helpers\Html;
 use yii\widgets\DetailView;
 
-/* @var $this yii\web\View */
-/* @var $model backend\modules\rbac\models\RbacAuthItemChild */
+/** @var yii\web\View $this */
+/** @var backend\modules\rbac\models\RbacAuthItemChild $model */
 
 $this->title = $model->parent;
 $this->params['breadcrumbs'][] = ['label' => Yii::t('backend', 'Child Items'), 'url' => ['index']];

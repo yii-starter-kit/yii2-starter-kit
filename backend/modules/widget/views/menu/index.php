@@ -6,10 +6,10 @@ use yii\grid\GridView;
 use yii\helpers\Html;
 
 /**
- * @var $this         yii\web\View
- * @var $searchModel  \backend\modules\widget\models\search\MenuSearch
- * @var $dataProvider yii\data\ActiveDataProvider
- * @var $model        common\models\WidgetMenu
+ * @var yii\web\View $this
+ * @var \backend\modules\widget\models\search\MenuSearch $searchModel
+ * @var yii\data\ActiveDataProvider $dataProvider
+ * @var common\models\WidgetMenu $model
  */
 
 $this->title = Yii::t('backend', 'Widget Menus');

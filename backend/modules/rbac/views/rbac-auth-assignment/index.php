@@ -7,8 +7,8 @@ use common\grid\EnumColumn;
 use common\models\User;
 use rmrevin\yii\fontawesome\FAS;
 
-/* @var $this yii\web\View */
-/* @var $dataProvider yii\data\ActiveDataProvider */
+/** @var yii\web\View $this */
+/** @var yii\data\ActiveDataProvider $dataProvider */
 
 $this->title = Yii::t('backend', 'Assignments');
 $this->params['breadcrumbs'][] = $this->title;

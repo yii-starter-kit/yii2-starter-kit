@@ -3,10 +3,10 @@
 use yii\grid\GridView;
 
 /**
- * @var $this         yii\web\View
- * @var $searchModel  backend\modules\system\models\search\KeyStorageItemSearch
- * @var $dataProvider yii\data\ActiveDataProvider
- * @var $model        common\models\KeyStorageItem
+ * @var yii\web\View $this
+ * @var backend\modules\system\models\search\KeyStorageItemSearch $searchModel
+ * @var yii\data\ActiveDataProvider $dataProvider
+ * @var common\models\KeyStorageItem $model
  */
 
 $this->title = Yii::t('backend', 'Key Storage Items');

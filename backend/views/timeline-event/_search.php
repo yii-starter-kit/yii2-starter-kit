@@ -3,9 +3,9 @@
 use yii\helpers\Html;
 use yii\bootstrap5\ActiveForm;
 
-/* @var $this yii\web\View */
-/* @var $model backend\models\search\TimelineEventSearch */
-/* @var $form yii\bootstrap5\ActiveForm */
+/** @var yii\web\View $this */
+/** @var backend\models\search\TimelineEventSearch $model */
+/** @var yii\bootstrap5\ActiveForm $form */
 ?>
 
 <div class="system-event-search">

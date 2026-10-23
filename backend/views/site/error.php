@@ -3,10 +3,10 @@
 use yii\helpers\Html;
 use rmrevin\yii\fontawesome\FAS;
 
-/* @var $this yii\web\View */
-/* @var $name string */
-/* @var $message string */
-/* @var $exception Exception */
+/** @var yii\web\View $this */
+/** @var string $name */
+/** @var string $message */
+/** @var Exception $exception */
 
 $this->title = $name;
 $statusCode = property_exists($exception, 'statusCode') ? $exception->statusCode : 500;

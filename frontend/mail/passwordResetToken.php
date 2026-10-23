@@ -2,9 +2,9 @@
 
 use yii\helpers\Html;
 
-/* @var $this yii\web\View */
-/* @var $user common\models\User */
-/* @var $token string */
+/** @var yii\web\View $this */
+/** @var common\models\User $user */
+/** @var string $token */
 
 $resetLink = Yii::$app->urlManager->createAbsoluteUrl(['/user/sign-in/reset-password', 'token' => $token]);
 ?>

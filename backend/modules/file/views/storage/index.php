@@ -5,11 +5,11 @@ use yii\grid\GridView;
 use rmrevin\yii\fontawesome\FAR;
 
 /**
- * @var $this         yii\web\View
- * @var $searchModel  \backend\modules\file\models\search\FileStorageItemSearch
- * @var $dataProvider yii\data\ActiveDataProvider
- * @var $components   array
- * @var $totalSize    integer
+ * @var yii\web\View $this
+ * @var \backend\modules\file\models\search\FileStorageItemSearch $searchModel
+ * @var yii\data\ActiveDataProvider $dataProvider
+ * @var array $components
+ * @var integer $totalSize
  */
 
 $this->title = Yii::t('backend', 'File Storage Items');

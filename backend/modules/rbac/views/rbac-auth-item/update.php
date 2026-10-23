@@ -1,7 +1,7 @@
 <?php
 
-/* @var $this yii\web\View */
-/* @var $model backend\modules\rbac\models\RbacAuthItem */
+/** @var yii\web\View $this */
+/** @var backend\modules\rbac\models\RbacAuthItem $model */
 
 $this->title = Yii::t('backend', 'Update {modelClass}: ', [
     'modelClass' => 'Item',

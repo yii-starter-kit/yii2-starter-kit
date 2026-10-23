@@ -48,11 +48,12 @@ class ExtendedMessageController extends \yii\console\controllers\MessageControll
 
         $files = FileHelper::findFiles(realpath($config['sourcePath']), $config);
 
+        // `$config['translator']` is either one callable name or a list of them;
+        // normalising it here keeps `$translator` defined for every iteration.
+        $translator = is_array($config['translator']) ? $config['translator'] : [$config['translator']];
+
         $unremoved = [];
         foreach ($files as $fileName) {
-            if (!is_array($config['translator'])) {
-                $translator = [$config['translator']];
-            }
             foreach ($translator as $currentTranslator) {
                 $n = 0;
                 $subject = file_get_contents($fileName);

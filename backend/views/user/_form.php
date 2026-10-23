@@ -4,11 +4,11 @@ use common\models\User;
 use yii\helpers\Html;
 use yii\bootstrap5\ActiveForm;
 
-/* @var $this yii\web\View */
-/* @var $model backend\models\UserForm */
-/* @var $form yii\bootstrap5\ActiveForm */
-/* @var $roles yii\rbac\Role[] */
-/* @var $permissions yii\rbac\Permission[] */
+/** @var yii\web\View $this */
+/** @var backend\models\UserForm $model */
+/** @var yii\bootstrap5\ActiveForm $form */
+/** @var yii\rbac\Role[] $roles */
+/** @var yii\rbac\Permission[] $permissions */
 ?>
 
 <div class="user-form">

@@ -1,6 +1,8 @@
 <?php
 /**
  * @author Eugene Terentev <eugene@terentev.net>
+ *
+ * @var \yii\web\View $this
  */
 use yii\helpers\Html;
 

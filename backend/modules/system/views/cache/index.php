@@ -2,6 +2,7 @@
 /**
  * Eugine Terentev <eugine@terentev.net>
  *
+ * @var \yii\web\View $this
  * @var yii\data\ArrayDataProvider $dataProvider
  */
 

@@ -2,8 +2,8 @@
 /**
  * Author: Eugine Terentev <eugine@terentev.net>
  *
- * @var $this     \yii\web\View
- * @var $provider \probe\provider\ProviderInterface
+ * @var \yii\web\View $this
+ * @var \Probe\Provider\ProviderInterface $provider
  */
 
 use common\models\FileStorageItem;

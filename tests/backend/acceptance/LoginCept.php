@@ -3,7 +3,7 @@
 use tests\backend\_pages\LoginPage;
 use tests\backend\AcceptanceTester;
 
-/* @var $scenario Codeception\Scenario */
+/** @var Codeception\Scenario $scenario */
 
 $I = new AcceptanceTester($scenario);
 $I->wantTo('ensure login page works');

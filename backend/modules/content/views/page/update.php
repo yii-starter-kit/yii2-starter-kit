@@ -1,8 +1,8 @@
 <?php
 
 /**
- * @var $this  yii\web\View
- * @var $model common\models\Page
+ * @var yii\web\View $this
+ * @var common\models\Page $model
  */
 
 $this->title = Yii::t('backend', 'Update {modelClass}: ', [

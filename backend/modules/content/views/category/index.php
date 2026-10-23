@@ -6,11 +6,11 @@ use yii\grid\GridView;
 use yii\helpers\Html;
 
 /**
- * @var $this         yii\web\View
- * @var $searchModel  backend\modules\content\models\search\ArticleCategorySearch
- * @var $dataProvider yii\data\ActiveDataProvider
- * @var $model        ArticleCategory
- * @var $categories   common\models\ArticleCategory[]
+ * @var yii\web\View $this
+ * @var backend\modules\content\models\search\ArticleCategorySearch $searchModel
+ * @var yii\data\ActiveDataProvider $dataProvider
+ * @var ArticleCategory $model
+ * @var common\models\ArticleCategory[] $categories
  */
 
 $this->title = Yii::t('backend', 'Article Categories');

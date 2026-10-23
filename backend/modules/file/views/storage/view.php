@@ -4,8 +4,8 @@ use yii\helpers\Html;
 use yii\widgets\DetailView;
 
 /**
- * @var $this  yii\web\View
- * @var $model common\models\FileStorageItem
+ * @var yii\web\View $this
+ * @var common\models\FileStorageItem $model
  */
 
 $this->title = $model->name;

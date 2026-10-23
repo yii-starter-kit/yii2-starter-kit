@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @var $this yii\web\View
+ * @var yii\web\View $this
  */
 
 $this->title = Yii::t('backend', 'File Manager');

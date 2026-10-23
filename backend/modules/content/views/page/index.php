@@ -6,10 +6,10 @@ use yii\grid\GridView;
 use yii\helpers\Html;
 
 /**
- * @var $this         yii\web\View
- * @var $searchModel  \backend\models\search\PageSearch
- * @var $dataProvider yii\data\ActiveDataProvider
- * @var $model        common\models\Page
+ * @var yii\web\View $this
+ * @var \backend\models\search\PageSearch $searchModel
+ * @var yii\data\ActiveDataProvider $dataProvider
+ * @var common\models\Page $model
  */
 
 $this->title = Yii::t('backend', 'Pages');

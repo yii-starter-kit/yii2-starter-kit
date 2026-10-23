@@ -5,8 +5,8 @@ use yii\helpers\Html;
 use rmrevin\yii\fontawesome\FAS;
 
 /**
- * @var $this  yii\web\View
- * @var $model common\models\KeyStorageItem
+ * @var yii\web\View $this
+ * @var common\models\KeyStorageItem $model
  * @var yii\bootstrap5\ActiveForm $form
  */
 

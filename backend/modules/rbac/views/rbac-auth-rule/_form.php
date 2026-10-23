@@ -4,9 +4,9 @@ use yii\helpers\Html;
 use yii\widgets\ActiveForm;
 use rmrevin\yii\fontawesome\FAS;
 
-/* @var $this yii\web\View */
-/* @var $model backend\modules\rbac\models\RbacAuthRule */
-/* @var $form yii\widgets\ActiveForm */
+/** @var yii\web\View $this */
+/** @var backend\modules\rbac\models\RbacAuthRule $model */
+/** @var yii\widgets\ActiveForm $form */
 ?>
 
 <?php $form = ActiveForm::begin([

@@ -1,49 +1,28 @@
-@fa-font-path: "../../../vendor/fortawesome/font-awesome/webfonts";
-@import "../../../vendor/fortawesome/font-awesome/less/fontawesome.less";
-@import "../../../vendor/fortawesome/font-awesome/less/solid.less";
-
+/* Sorting icons on grid view sort links.
+   Font Awesome 6 Free is shipped by the `@fortawesome/fontawesome-free` npm
+   package and published as a stylesheet by common\assets\FontAwesome; the
+   package no longer ships LESS sources, so the icons are referenced by their
+   codepoints instead of the old `@fa-var-*` variables. */
 body {
-  & > .header {
-    .logo {
-      font-family: inherit;
-    }
-    .navbar .nav > li > a > .badge{
-      position: absolute;
-      top: 4px;
-      right: 0;
-      font-size: 75%;
-    }
-  }
-
-  .navbar-nav > .notifications-menu > .dropdown-menu > li .menu > li > a > .glyphicon,
-  .navbar-nav > .notifications-menu > .dropdown-menu > li .menu > li > a > .fa,
-  .navbar-nav > .notifications-menu > .dropdown-menu > li .menu > li > a > .ion {
-    background: none;
-    color: inherit;
-  }
-
-  .user-panel > .info {
-    padding-left: 10px;
-  }
-
-  /* add sorting icons to gridview sort links */
   a.asc:after,
   a.desc:after {
-    .fa-icon;
-    .fas;
+    display: inline-block;
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-style: normal;
     margin-left: 5px;
   }
   a.asc:after, .sort-ordinal a.asc:after {
-    content: @fa-var-sort-amount-down-alt;
+    content: "\f884"; /* sort-amount-down-alt */
   }
   a.desc:after, .sort-ordinal a.desc:after {
-    content: @fa-var-sort-amount-down;
+    content: "\f160"; /* sort-amount-down */
   }
   .sort-numerical a.asc:after {
-    content: @fa-var-sort-numeric-down;
+    content: "\f162"; /* sort-numeric-down */
   }
   .sort-numerical a.desc:after {
-    content: @fa-var-sort-numeric-down-alt;
+    content: "\f886"; /* sort-numeric-down-alt */
   }
   .grid-view th {
     white-space: nowrap;
@@ -65,12 +44,8 @@ body {
   }
 }
 
-.no-caret::after {
-  display: none;
-}
-
-.control-sidebar-content {
-  .form-group {
+.offcanvas-body {
+  .mb-3, .form-group {
     margin-bottom: 0.3rem;
 
     label, .custom-control-label {

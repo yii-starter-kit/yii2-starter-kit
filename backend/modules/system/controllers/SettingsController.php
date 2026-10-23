@@ -33,52 +33,20 @@ class SettingsController extends Controller
                     'label' => Yii::t('backend', 'Navbar small text'),
                     'type' => FormModel::TYPE_CHECKBOX,
                 ],
-                'adminlte.navbar-fixed' => [
-                    'label' => Yii::t('backend', 'Fixed navbar'),
-                    'type' => FormModel::TYPE_CHECKBOX,
-                ],
                 'adminlte.footer-small-text' => [
                     'label' => Yii::t('backend', 'Footer small text'),
-                    'type' => FormModel::TYPE_CHECKBOX,
-                ],
-                'adminlte.footer-fixed' => [
-                    'label' => Yii::t('backend', 'Fixed footer'),
                     'type' => FormModel::TYPE_CHECKBOX,
                 ],
                 'adminlte.sidebar-small-text' => [
                     'label' => Yii::t('backend', 'Sidebar small text'),
                     'type' => FormModel::TYPE_CHECKBOX,
                 ],
-                'adminlte.sidebar-flat' => [
-                    'label' => Yii::t('backend', 'Sidebar flat style'),
-                    'type' => FormModel::TYPE_CHECKBOX,
-                ],
-                'adminlte.sidebar-legacy' => [
-                    'label' => Yii::t('backend', 'Sidebar legacy style'),
-                    'type' => FormModel::TYPE_CHECKBOX,
-                ],
                 'adminlte.sidebar-compact' => [
                     'label' => Yii::t('backend', 'Sidebar compact style'),
                     'type' => FormModel::TYPE_CHECKBOX,
                 ],
-                'adminlte.sidebar-fixed' => [
-                    'label' => Yii::t('backend', 'Fixed sidebar'),
-                    'type' => FormModel::TYPE_CHECKBOX,
-                ],
                 'adminlte.sidebar-collapsed' => [
                     'label' => Yii::t('backend', 'Collapsed sidebar'),
-                    'type' => FormModel::TYPE_CHECKBOX,
-                ],
-                'adminlte.sidebar-mini' => [
-                    'label' => Yii::t('backend', 'Mini sidebar'),
-                    'type' => FormModel::TYPE_CHECKBOX,
-                ],
-                'adminlte.sidebar-child-indent' => [
-                    'label' => Yii::t('backend', 'Indent sidebar child menu items'),
-                    'type' => FormModel::TYPE_CHECKBOX,
-                ],
-                'adminlte.sidebar-no-expand' => [
-                    'label' => Yii::t('backend', 'Disable sidebar hover/focus auto expand'),
                     'type' => FormModel::TYPE_CHECKBOX,
                 ],
                 'adminlte.brand-small-text' => [

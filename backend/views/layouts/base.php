@@ -16,7 +16,7 @@ $keyStorage = Yii::$app->keyStorage;
 
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
-<html lang="<?php echo Yii::$app->language ?>">
+<html lang="<?php echo Yii::$app->language ?>" data-bs-theme="light" data-lte-color-mode="off">
 <head>
     <meta charset="<?php echo Yii::$app->charset ?>">
     <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
@@ -28,13 +28,11 @@ $keyStorage = Yii::$app->keyStorage;
 </head>
 <?php echo Html::beginTag('body', [
     'class' => implode(' ', [
+        'layout-fixed',
+        'sidebar-expand-lg',
         ArrayHelper::getValue($this->params, 'body-class'),
-        $keyStorage->get('adminlte.sidebar-fixed') ? 'layout-fixed' : null,
-        $keyStorage->get('adminlte.sidebar-mini') ? 'sidebar-mini' : null,
         $keyStorage->get('adminlte.sidebar-collapsed') ? 'sidebar-collapse' : null,
-        $keyStorage->get('adminlte.navbar-fixed') ? 'layout-navbar-fixed' : null,
         $keyStorage->get('adminlte.body-small-text') ? 'text-sm' : null,
-        $keyStorage->get('adminlte.footer-fixed') ? 'layout-footer-fixed' : null,
     ]),
 ])?>
     <?php $this->beginBody() ?>

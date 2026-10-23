@@ -4,8 +4,8 @@
  * @var string $content
  */
 
-use yii\bootstrap4\Nav;
-use yii\bootstrap4\NavBar;
+use yii\bootstrap5\Nav;
+use yii\bootstrap5\NavBar;
 
 $this->beginContent('@frontend/views/layouts/_clear.php')
 ?>
@@ -14,11 +14,11 @@ $this->beginContent('@frontend/views/layouts/_clear.php')
         'brandLabel' => Yii::$app->name,
         'brandUrl' => Yii::$app->homeUrl,
         'options' => [
-            'class' => ['navbar-dark', 'bg-dark', 'navbar-expand-md'],
+            'class' => ['navbar-dark', 'bg-dark', 'navbar-expand-lg'],
         ],
     ]); ?>
     <?php echo Nav::widget([
-        'options' => ['class' => ['navbar-nav', 'justify-content-end', 'ml-auto']],
+        'options' => ['class' => ['navbar-nav', 'justify-content-end', 'ms-auto']],
         'items' => [
             ['label' => Yii::t('frontend', 'Home'), 'url' => ['/site/index']],
             ['label' => Yii::t('frontend', 'About'), 'url' => ['/page/view', 'slug'=>'about']],
@@ -69,7 +69,9 @@ $this->beginContent('@frontend/views/layouts/_clear.php')
     <div class="container">
         <div class="d-flex flex-row justify-content-between">
             <div>&copy; My Company <?php echo date('Y') ?></div>
-            <div><?php echo Yii::powered() ?></div>
+            <div><?php echo Yii::t('yii', 'Powered by {yii}', [
+                'yii' => '<a href="https://www.yiiframework.com/" rel="external">' . Yii::t('yii', 'Yii Framework') . '</a>',
+            ]) ?></div>
         </div>
     </div>
 </footer>

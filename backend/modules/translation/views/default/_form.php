@@ -1,6 +1,6 @@
 <?php
 
-use yii\bootstrap4\ActiveForm;
+use yii\bootstrap5\ActiveForm;
 use yii\helpers\Html;
 
 /**
@@ -33,7 +33,7 @@ use yii\helpers\Html;
     </div>
 <?php } ?>
 
-<div class="form-group">
+<div class="mb-3">
     <?php echo Html::submitButton(Yii::t('backend', 'Save'), ['class' => 'btn btn-primary']) ?>
 </div>
 

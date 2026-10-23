@@ -15,10 +15,14 @@ class m150625_215624_init_permissions extends Migration
 
         $this->auth->addChild($managerRole, $loginToBackend);
         $this->auth->addChild($administratorRole, $loginToBackend);
+
+        return true;
     }
 
     public function down()
     {
         $this->auth->remove($this->auth->getPermission('loginToBackend'));
+
+        return true;
     }
 }

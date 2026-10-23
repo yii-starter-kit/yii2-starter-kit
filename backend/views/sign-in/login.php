@@ -1,9 +1,9 @@
 <?php
 use yii\helpers\Html;
-use yii\bootstrap4\ActiveForm;
+use yii\bootstrap5\ActiveForm;
 
 /* @var $this yii\web\View */
-/* @var $form yii\bootstrap4\ActiveForm */
+/* @var $form yii\bootstrap5\ActiveForm */
 /* @var $model \backend\models\LoginForm */
 
 $this->title = Yii::t('backend', 'Sign In');
@@ -24,19 +24,19 @@ $this->params['body-class'] = 'login-page';
             <?php echo $form->field($model, 'username', [
                 'inputTemplate' => '<div class="input-group">
                     {input}
-                    <div class="input-group-append"><span class="input-group-text"><span class="fas fa-user"></span></span></div>
+                    <span class="input-group-text"><span class="fas fa-user"></span></span>
                 </div>',
             ]) ?>
             <?php echo $form->field($model, 'password', [
                 'inputTemplate' => '<div class="input-group">
                     {input}
-                    <div class="input-group-append"><span class="input-group-text"><span class="fas fa-lock"></span></span></div>
+                    <span class="input-group-text"><span class="fas fa-lock"></span></span>
                 </div>',
             ])->passwordInput() ?>
             <?php echo $form->field($model, 'rememberMe')->checkbox() ?>
 
             <?php echo Html::submitButton(Yii::t('backend', 'Sign In'). ' <span class="fas fa-arrow-right fa-sm"></span>', [
-                'class' => 'btn btn-primary btn-block',
+                'class' => 'btn btn-primary w-100',
                 'name' => 'login-button'
             ]) ?>
             <?php ActiveForm::end() ?>

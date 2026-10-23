@@ -18,6 +18,8 @@ class m151223_074604_edit_own_model extends Migration
 
         $this->auth->add($editOwnModelPermission);
         $this->auth->addChild($role, $editOwnModelPermission);
+
+        return true;
     }
 
     public function down()
@@ -27,5 +29,7 @@ class m151223_074604_edit_own_model extends Migration
 
         $this->auth->remove($permission);
         $this->auth->remove($rule);
+
+        return true;
     }
 }

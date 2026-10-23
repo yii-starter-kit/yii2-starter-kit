@@ -7,7 +7,7 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 
 /**
- * Menu displays a multi-level sidebar menu according to AdminLTE 3 design.
+ * Menu displays a multi-level sidebar menu according to AdminLTE 4 design.
  *
  * The main property of Menu is [[items]], which specifies the possible items in the menu.
  * A menu item can contain sub-items which specify the sub-menu under that menu item.
@@ -15,8 +15,8 @@ use yii\helpers\Url;
  * Menu checks the current route and request parameters to toggle certain menu items
  * with active state.
  *
- * The rendered HTML complies with the AdminLTE 3 design for the main sidebar component.
- * See [AdminLTE 3 Docs](https://adminlte.io/docs/3.0/components/main-sidebar.html).
+ * The rendered HTML complies with the AdminLTE 4 design for the app sidebar component.
+ * See [AdminLTE 4 Docs](https://adminlte.io/themes/v4/docs/layout.html).
  *
  * @package backend\components\widgets
  * @author Eugine Terentev <eugine@terentev.net>
@@ -30,7 +30,7 @@ class MainSidebarMenu extends \yii\widgets\Menu
      * In this template, the token `{url}` will be replaced with the corresponding link URL;
      * while `{label}` will be replaced with the link text.
      *
-     * Additionally, to comply with AdminLTE 3 design, the following tags were added:
+     * Additionally, to comply with AdminLTE 4 design, the following tags were added:
      *
      *  - `{icon}`: an icon shown before a label.
      *  - `{dropdown-caret}`: the dropdown caret icon.
@@ -38,7 +38,7 @@ class MainSidebarMenu extends \yii\widgets\Menu
      *
      * This property will be overridden by the `template` option set in individual menu items via [[items]].
      */
-    public $linkTemplate = '<a href="{url}" class="nav-link">{icon}&nbsp;<p>{label}{dropdown-caret}{badge}</p></a>';
+    public $linkTemplate = '<a href="{url}" class="nav-link">{icon}<p>{label}{dropdown-caret}{badge}</p></a>';
 
     /**
      * @var string the template used to render the body of a menu which is a link.
@@ -46,16 +46,16 @@ class MainSidebarMenu extends \yii\widgets\Menu
      * In this template, the token `{url}` will be replaced with the corresponding link URL;
      * while `{label}` will be replaced with the link text.
      *
-     * Additionally, to comply with AdminLTE 3 design, the following tags were added:
+     * Additionally, to comply with AdminLTE 4 design, the following tags were added:
      *
      *  - `{icon}`: replaced with an icon shown before a label.
      *  - `{dropdown-caret}`: replaced with the dropdown caret icon.
      *  - `{badge}`: a badge shown between the label and the `{dropdown-caret}`.
      *
      * This property will be overridden by the `template` option set in individual menu items via [[items]],
-     * but this template should not be changed to preserve AdminLte 3 compatibility.
+     * but this template should not be changed to preserve AdminLTE 4 compatibility.
      */
-    public $linkTemplateActive = '<a href="{url}" class="nav-link active">{icon}&nbsp;<p>{label}{dropdown-caret}{badge}</p></a>';
+    public $linkTemplateActive = '<a href="{url}" class="nav-link active">{icon}<p>{label}{dropdown-caret}{badge}</p></a>';
 
     /**
      * @var string the template used to render the body of a menu which is NOT a link.
@@ -79,7 +79,7 @@ class MainSidebarMenu extends \yii\widgets\Menu
     /**
      * @var string the badge element base CSS classes.
      */
-    public $badgeClass = 'badge right';
+    public $badgeClass = 'badge ms-auto';
 
     /**
      * @var string the badge element background CSS class.
@@ -90,7 +90,7 @@ class MainSidebarMenu extends \yii\widgets\Menu
      * @var string the dropdown caret icon.
      * @see $linkTemplate, $linkTemplateActive
      */
-    public $dropdownCaret = '<i class="fas fa-angle-left right"></i>';
+    public $dropdownCaret = '<i class="nav-arrow fas fa-angle-right"></i>';
 
     /**
      * @var array array list of the HTML attributes for the menu's container tag..

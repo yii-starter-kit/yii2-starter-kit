@@ -19,7 +19,7 @@ $this->registerJsFile(
         'depends' => [
             \yii\web\JqueryAsset::class,
             \common\assets\Flot::class,
-            \yii\bootstrap4\BootstrapPluginAsset::class
+            \yii\bootstrap5\BootstrapPluginAsset::class
         ]
     ]
 );
@@ -236,13 +236,13 @@ $this->registerJsFile(
                     <h3 class="card-title">
                         <?php echo Yii::t('backend', 'CPU Usage') ?>
                     </h3>
-                    <div class="box-tools pull-right">
+                    <div class="card-tools float-end">
                         <?php echo Yii::t('backend', 'Real time') ?>
-                        <div class="realtime btn-group" data-toggle="btn-toggle">
-                            <button type="button" class="btn btn-default btn-xs active" data-toggle="on">
+                        <div class="btn-group realtime" role="group">
+                            <button type="button" class="btn btn-sm btn-secondary active" data-realtime="on">
                                 <?php echo Yii::t('backend', 'On') ?>
                             </button>
-                            <button type="button" class="btn btn-default btn-xs" data-toggle="off">
+                            <button type="button" class="btn btn-sm btn-secondary" data-realtime="off">
                                 <?php echo Yii::t('backend', 'Off') ?>
                             </button>
                         </div>
@@ -263,13 +263,13 @@ $this->registerJsFile(
                     <h3 class="card-title">
                         <?php echo Yii::t('backend', 'Memory Usage') ?>
                     </h3>
-                    <div class="box-tools pull-right">
+                    <div class="card-tools float-end">
                         <?php echo Yii::t('backend', 'Real time') ?>
-                        <div class="btn-group realtime" data-toggle="btn-toggle">
-                            <button type="button" class="btn btn-default btn-xs active" data-toggle="on">
+                        <div class="btn-group realtime" role="group">
+                            <button type="button" class="btn btn-sm btn-secondary active" data-realtime="on">
                                 <?php echo Yii::t('backend', 'On') ?>
                             </button>
-                            <button type="button" class="btn btn-default btn-xs" data-toggle="off">
+                            <button type="button" class="btn btn-sm btn-secondary" data-realtime="off">
                                 <?php echo Yii::t('backend', 'Off') ?>
                             </button>
                         </div>

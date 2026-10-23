@@ -34,6 +34,7 @@ class Migration extends Component implements MigrationInterface
      */
     public function up()
     {
+        return true;
     }
 
     /**
@@ -45,5 +46,6 @@ class Migration extends Component implements MigrationInterface
      */
     public function down()
     {
+        return true;
     }
 }

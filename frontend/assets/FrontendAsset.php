@@ -7,9 +7,8 @@
 
 namespace frontend\assets;
 
-use common\assets\Html5shiv;
-use rmrevin\yii\fontawesome\NpmFreeAssetBundle;
-use yii\bootstrap4\BootstrapAsset;
+use common\assets\FontAwesome;
+use yii\bootstrap5\BootstrapAsset;
 use yii\web\AssetBundle;
 use yii\web\YiiAsset;
 
@@ -43,7 +42,6 @@ class FrontendAsset extends AssetBundle
     public $depends = [
         YiiAsset::class,
         BootstrapAsset::class,
-        Html5shiv::class,
-        NpmFreeAssetBundle::class,
+        FontAwesome::class,
     ];
 }

@@ -1,12 +1,13 @@
-# The strict and deprecation rulesets are registered automatically by
-# `phpstan/extension-installer` (see the `allow-plugins` section of
-# `composer.json`). Do not include them here as well: PHPStan reports
-# "These files are included multiple times".
-includes:
-    - phpstan-baseline.neon
-
+# There is no baseline. PHPStan must report zero errors at the level declared
+# below, and the level is the ratchet: it is raised only once the whole tree is
+# clean at that level (see .ai/plans/active/*-phpstan-level-7.md). Never lower
+# it, and never reintroduce an `ignoreErrors` block or a baseline file.
+#
+# The deprecation ruleset is registered by `phpstan/extension-installer` (see
+# the `allow-plugins` section of `composer.json`); do not include it here as
+# well, PHPStan rejects files that are included twice.
 parameters:
-    level: 5
+    level: 0
     treatPhpDocTypesAsCertain: false
 
     paths:

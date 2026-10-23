@@ -20,5 +20,3 @@ $this->params['breadcrumbs'][] = Yii::t('backend', 'Update');
     'model' => $model,
     'languages' => $languages,
 ]) ?>
-
-

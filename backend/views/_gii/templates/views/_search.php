@@ -12,12 +12,12 @@ echo "<?php\n";
 ?>
 
 use yii\helpers\Html;
-use yii\bootstrap4\ActiveForm;
+use yii\bootstrap5\ActiveForm;
 
 /**
  * @var yii\web\View $this
  * @var <?php echo ltrim($generator->modelClass, '\\') ?> $model
- * @var yii\bootstrap4\ActiveForm $form
+ * @var yii\bootstrap5\ActiveForm $form
  */
 ?>
 
@@ -39,7 +39,7 @@ foreach ($generator->getColumnNames() as $attribute) {
 }
 ?>
 
-    <div class="form-group">
+    <div class="mb-3">
         <?php echo "<?php echo " ?>Html::submitButton(<?php echo $generator->generateString('Search') ?>, ['class' => 'btn btn-primary']) ?>
         <?php echo "<?php echo " ?>Html::resetButton(<?php echo $generator->generateString('Reset') ?>, ['class' => 'btn btn-secondary']) ?>
     </div>

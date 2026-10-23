@@ -1,10 +1,10 @@
 <?php
 use yii\helpers\Html;
-use yii\bootstrap4\ActiveForm;
+use yii\bootstrap5\ActiveForm;
 
 /**
  * @var yii\web\View $this
- * @var yii\bootstrap4\ActiveForm $form
+ * @var yii\bootstrap5\ActiveForm $form
  * @var frontend\modules\user\models\LoginForm $model
  */
 
@@ -27,10 +27,10 @@ $this->title = Yii::t('frontend', 'Login');
                         <?php echo Html::a(Yii::t('frontend', 'Forgot your password?'), ['sign-in/request-password-reset'], ['class' => ['text-sm']]) ?>
                     </div>
 
-                    <div class="form-group">
-                        <?php echo Html::submitButton(Yii::t('frontend', 'Login'), ['class' => 'btn btn-primary btn-lg btn-block', 'name' => 'login-button']) ?>
+                    <div class="mb-3">
+                        <?php echo Html::submitButton(Yii::t('frontend', 'Login'), ['class' => 'btn btn-primary btn-lg w-100', 'name' => 'login-button']) ?>
                     </div>
-                    <div class="form-group">
+                    <div class="mb-3">
                         <?php if (Yii::$app->getModule('user')->shouldBeActivated) : ?>
                             <?php echo Html::a(Yii::t('frontend', 'Resend my activation email'), ['sign-in/resend-email']) ?>
                         <?php endif; ?>

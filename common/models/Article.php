@@ -125,7 +125,8 @@ class Article extends ActiveRecord
             [['slug'], 'unique'],
             [['body'], 'string'],
             [['published_at'], 'default', 'value' => function () {
-                return date(DATE_ISO8601);
+                // DATE_ISO8601 is deprecated in PHP 8.1; this is the same format string.
+                return date('Y-m-d\TH:i:sO');
             }],
             [['published_at'], 'filter', 'filter' => 'strtotime', 'skipOnEmpty' => true],
             [['category_id'], 'exist', 'targetClass' => ArticleCategory::class, 'targetAttribute' => 'id'],

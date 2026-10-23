@@ -55,4 +55,3 @@ $icons = [
     </div>
 </div>
 <?php \yii\widgets\Pjax::end() ?>
-

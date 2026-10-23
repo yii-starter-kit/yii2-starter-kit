@@ -2,12 +2,12 @@
 
 use common\models\UserProfile;
 use yii\helpers\Html;
-use yii\bootstrap4\ActiveForm;
+use yii\bootstrap5\ActiveForm;
 use rmrevin\yii\fontawesome\FAS;
 
 /* @var $this yii\web\View */
 /* @var $model common\models\UserProfile */
-/* @var $form yii\bootstrap4\ActiveForm */
+/* @var $form yii\bootstrap5\ActiveForm */
 
 $this->title = Yii::t('backend', 'Edit profile')
 ?>
@@ -26,9 +26,9 @@ $this->title = Yii::t('backend', 'Edit profile')
 
         <?php echo $form->field($model, 'lastname')->textInput(['maxlength' => 255]) ?>
 
-        <?php echo $form->field($model, 'locale')->dropDownlist(Yii::$app->params['availableLocales']) ?>
+        <?php echo $form->field($model, 'locale')->dropDownList(Yii::$app->params['availableLocales']) ?>
 
-        <?php echo $form->field($model, 'gender')->dropDownlist([
+        <?php echo $form->field($model, 'gender')->dropDownList([
             UserProfile::GENDER_FEMALE => Yii::t('backend', 'Female'),
             UserProfile::GENDER_MALE => Yii::t('backend', 'Male')
         ]) ?>

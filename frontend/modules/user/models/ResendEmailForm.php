@@ -22,11 +22,9 @@ class ResendEmailForm extends Model
     public $email;
 
     /**
-     * Creates a form model given a token.
+     * Creates the form.
      *
-     * @param  string $token
      * @param  array $config name-value pairs that will be used to initialize the object properties
-     * @throws \yii\base\InvalidArgumentException if token is empty or not valid
      */
     public function __construct($config = [])
     {

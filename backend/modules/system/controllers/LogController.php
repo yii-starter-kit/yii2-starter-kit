@@ -40,7 +40,11 @@ class LogController extends Controller
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
         if (strcasecmp(Yii::$app->request->method, 'delete') == 0) {
-            SystemLog::deleteAll($dataProvider->query->where);
+            $query = $dataProvider->query;
+            // `ActiveDataProvider::$query` is a QueryInterface; only a Query exposes `where`.
+            if ($query instanceof \yii\db\Query) {
+                SystemLog::deleteAll($query->where);
+            }
 
             return $this->refresh();
         }
@@ -56,7 +60,7 @@ class LogController extends Controller
 
     /**
      * @return \yii\web\Response
-     * @throws HttpException
+ * @throws \yii\web\HttpException
      */
     public function actionClearLogs()
     {

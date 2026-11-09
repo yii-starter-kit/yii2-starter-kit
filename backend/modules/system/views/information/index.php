@@ -3,7 +3,7 @@
  * Author: Eugine Terentev <eugine@terentev.net>
  *
  * @var \yii\web\View $this
- * @var \Probe\Provider\ProviderInterface $provider
+ * @var \Probe\Provider\AbstractUnixProvider|\Probe\Provider\WindowsProvider $provider
  */
 
 use common\models\FileStorageItem;

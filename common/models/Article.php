@@ -65,7 +65,7 @@ class Article extends ActiveRecord
     /**
      * @return ArticleQuery
      */
-    public static function find()
+    public static function find(): ArticleQuery
     {
         return new ArticleQuery(get_called_class());
     }

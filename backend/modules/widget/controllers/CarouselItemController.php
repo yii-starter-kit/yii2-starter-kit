@@ -36,7 +36,7 @@ class CarouselItemController extends Controller
      * @param $carousel_id
      *
      * @return mixed
-     * @throws HttpException
+ * @throws \yii\web\HttpException
      */
     public function actionCreate($carousel_id)
     {

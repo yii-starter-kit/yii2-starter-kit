@@ -39,7 +39,7 @@ class UserToken extends ActiveRecord
     /**
      * @return UserTokenQuery
      */
-    public static function find()
+    public static function find(): UserTokenQuery
     {
         return new UserTokenQuery(get_called_class());
     }
@@ -135,7 +135,7 @@ class UserToken extends ActiveRecord
     }
 
     /**
-     * @return \yii\db\ActiveQuery
+     * @return \yii\db\ActiveQuery<User>
      */
     public function getUser()
     {

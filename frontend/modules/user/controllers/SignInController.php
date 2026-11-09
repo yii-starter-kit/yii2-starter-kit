@@ -67,7 +67,11 @@ class SignInController extends \yii\web\Controller
                         'allow' => false,
                         'roles' => ['@'],
                         'denyCallback' => function () {
-                            return Yii::$app->controller->redirect(['/user/default/index']);
+                            $controller = Yii::$app->controller;
+
+                            return $controller instanceof \yii\web\Controller
+                                ? $controller->redirect(['/user/default/index'])
+                                : null;
                         }
                     ],
                     [
@@ -116,7 +120,10 @@ class SignInController extends \yii\web\Controller
      */
     public function actionLoginByPass($token)
     {
-        if (!$this->module->enableLoginByPass) {
+        /** @var \frontend\modules\user\Module $module */
+        $module = $this->module;
+
+        if (!$module->enableLoginByPass) {
             throw new NotFoundHttpException();
         }
 

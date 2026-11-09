@@ -66,7 +66,7 @@ class DefaultController extends Controller
         $model = new MultiModel(['models' => ['source' => $source]]);
 
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            return $this->redirect(['update', 'id' => $model->getModel('source')->id]);
+            return $this->redirect(['update', 'id' => $source->id]);
         } else {
             $searchModel = new SourceSearch();
             $dataProvider = $searchModel->search(Yii::$app->request->queryParams);

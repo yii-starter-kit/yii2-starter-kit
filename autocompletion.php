@@ -22,7 +22,7 @@ class Yii extends \yii\BaseYii
  * @property yii\web\UrlManager $urlManagerFrontend UrlManager for frontend application.
  * @property yii\web\UrlManager $urlManagerBackend UrlManager for backend application.
  * @property yii\web\UrlManager $urlManagerStorage UrlManager for storage application.
- * @property trntv\glide\components\Glide $glide
+ * @property YiiStarterKit\glide\components\Glide $glide
  * @property trntv\bus\CommandBus $commandBus
  */
 abstract class BaseApplication extends yii\base\Application

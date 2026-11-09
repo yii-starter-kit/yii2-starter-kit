@@ -75,7 +75,7 @@ class CacheController extends Controller
      * @param $id
      *
      * @return \yii\web\Response
-     * @throws HttpException
+ * @throws \yii\web\HttpException
      */
     public function actionFlushCache($id)
     {
@@ -93,7 +93,7 @@ class CacheController extends Controller
      * @param $id
      *
      * @return \yii\caching\Cache|null
-     * @throws HttpException
+ * @throws \yii\web\HttpException
      * @throws \yii\base\InvalidConfigException
      */
     protected function getCache($id)
@@ -110,7 +110,7 @@ class CacheController extends Controller
      * @param $key
      *
      * @return \yii\web\Response
-     * @throws HttpException
+ * @throws \yii\web\HttpException
      */
     public function actionFlushCacheKey($id, $key)
     {
@@ -129,7 +129,7 @@ class CacheController extends Controller
      * @param $tag
      *
      * @return \yii\web\Response
-     * @throws HttpException
+ * @throws \yii\web\HttpException
      */
     public function actionFlushCacheTag($id, $tag)
     {

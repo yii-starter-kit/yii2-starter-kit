@@ -173,7 +173,7 @@ class AppController extends Controller
      * Creates random ArticleCategory models.
      *
      * @param integer $count The amount of models to be generated
-     * @param Faker\Factory $factory The faker factory object
+     * @param \Faker\Generator $factory The faker generator
      * @return void
      */
     private function addArticleCategories($count, $factory)
@@ -200,7 +200,7 @@ class AppController extends Controller
      * Creates random Article models.
      *
      * @param integer $count The amount of models to be generated
-     * @param Faker\Factory $factory The faker factory object
+     * @param \Faker\Generator $factory The faker generator
      * @return void
      */
     private function addArticles($count, $factory)
@@ -217,7 +217,6 @@ class AppController extends Controller
         for ($i=0; $i < $count; $i++) {
             $postUser = $users[array_rand($users)];
             $category = $categories[array_rand($categories)];
-            $factory-
             $article = new Article([
                 'category_id' => $category->id,
                 'title' => $factory->text(64),

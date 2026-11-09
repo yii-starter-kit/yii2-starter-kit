@@ -2,12 +2,15 @@
 
 namespace common\models\query;
 
+use common\models\UserToken;
 use yii\db\ActiveQuery;
 
 /**
  * Class UserTokenQuery
  * @package common\models\query
  * @author Eugene Terentev <eugene@terentev.net>
+ *
+ * @extends ActiveQuery<UserToken>
  */
 class UserTokenQuery extends ActiveQuery
 {

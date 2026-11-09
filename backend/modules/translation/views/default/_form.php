@@ -13,11 +13,17 @@ use yii\helpers\Html;
 
 <?php $form = ActiveForm::begin(); ?>
 
-<?php echo $form->field($model->getModel('source'), 'category')->textInput(['maxlength' => 32]) ?>
+<?php
+// The controller always registers the Source model under the `source` key.
+/** @var \backend\modules\translation\models\Source $source */
+$source = $model->getModel('source');
+?>
 
-<?php echo $form->field($model->getModel('source'), 'message')->textInput() ?>
+<?php echo $form->field($source, 'category')->textInput(['maxlength' => 32]) ?>
 
-<?php if (!$model->getModel('source')->isNewRecord) { ?>
+<?php echo $form->field($source, 'message')->textInput() ?>
+
+<?php if (!$source->isNewRecord) { ?>
     <div class="panel panel-default">
         <div class="panel-heading">
             <h3 class="panel-title"><?php echo Yii::t('backend', 'Translations') ?></h3>

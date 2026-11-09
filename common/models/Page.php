@@ -41,7 +41,7 @@ class Page extends ActiveRecord
     /**
      * @return PageQuery
      */
-    public static function find()
+    public static function find(): PageQuery
     {
         return new PageQuery(get_called_class());
     }

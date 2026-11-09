@@ -9,6 +9,8 @@ use yii\db\ActiveQuery;
  * Class UserQuery
  * @package common\models\query
  * @author Eugene Terentev <eugene@terentev.net>
+ *
+ * @extends ActiveQuery<User>
  */
 class UserQuery extends ActiveQuery
 {

@@ -35,7 +35,7 @@ class ArticleCategory extends ActiveRecord
     /**
      * @return ArticleCategoryQuery
      */
-    public static function find()
+    public static function find(): ArticleCategoryQuery
     {
         return new ArticleCategoryQuery(get_called_class());
     }

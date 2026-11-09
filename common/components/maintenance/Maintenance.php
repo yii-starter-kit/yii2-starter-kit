@@ -69,7 +69,12 @@ class Maintenance extends Component implements BootstrapInterface
                     'maintenanceText' => $this->maintenanceText
                 ];
                 $app->catchAll = ['maintenance/index'];
-                Yii::$app->view->registerAssetBundle(MaintenanceAsset::class);
+                // `yii\base\Application::$view` is typed as the base View; only a
+                // web application's view can register asset bundles.
+                $view = $app->getView();
+                if ($view instanceof \yii\web\View) {
+                    $view->registerAssetBundle(MaintenanceAsset::class);
+                }
             } else {
                 $app->catchAll = [
                     $this->catchAllRoute,

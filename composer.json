@@ -139,7 +139,10 @@
       "echo 'open a new terminal and run \"docker compose exec -T console vendor/bin/codecept run\"' && docker compose exec -T console php -S localhost:8080"
     ],
     "lint": "parallel-lint api backend common console frontend storage tests",
-    "static": "phpstan --memory-limit=-1",
+    "static": [
+      "codecept build --quiet --no-interaction",
+      "phpstan --memory-limit=-1"
+    ],
     "cs": "phpcs",
     "cs-fix": "phpcbf"
   }

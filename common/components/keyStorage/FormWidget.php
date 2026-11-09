@@ -14,7 +14,7 @@ use yii\helpers\Inflector;
 class FormWidget extends Widget
 {
     /**
-     * @var common\components\keyStorage\FormModel
+     * @var \common\components\keyStorage\FormModel
      */
     public $model;
     /**
@@ -41,7 +41,7 @@ class FormWidget extends Widget
     {
         $model = $this->model;
         $form = call_user_func([$this->formClass, 'begin'], $this->formOptions);
-        foreach ($model->keys as $key => $config) {
+        foreach ($model->getKeys() as $key => $config) {
             $type = ArrayHelper::getValue($config, 'type', FormModel::TYPE_TEXTINPUT);
             $options = ArrayHelper::getValue($config, 'options', []);
             $field = $form->field($model, $key);

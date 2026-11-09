@@ -3,12 +3,13 @@
 namespace common\base;
 
 use Yii;
+use yii\base\InvalidConfigException;
 use yii\base\Model;
+use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
 
 /**
  * @author Eugene Terentev <eugene@terentev.net>
- * @var array $models
  * Example:
  * $model = new MultiModel([
  *      'models' => [
@@ -29,13 +30,13 @@ class MultiModel extends Model
      */
     public $db = 'db';
     /**
-     * @var array
+     * @var array<string, Model>
      */
     protected $models = [];
 
     /**
-     * @param $key
-     * @return Model|null
+     * @param string $key
+     * @return Model|false|null `false` when the key is not registered
      */
     public function getModel($key)
     {
@@ -43,7 +44,7 @@ class MultiModel extends Model
     }
 
     /**
-     * @return array
+     * @return array<string, Model>
      */
     public function getModels()
     {
@@ -99,6 +100,12 @@ class MultiModel extends Model
         $success = true;
         $transaction = $this->getDb()->beginTransaction();
         foreach ($this->models as $model) {
+            if (!$model instanceof ActiveRecord) {
+                throw new InvalidConfigException(sprintf(
+                    'MultiModel can only save ActiveRecord instances, %s given.',
+                    get_class($model)
+                ));
+            }
             $success = $model->save(false);
             if (!$success) {
                 $transaction->rollBack();

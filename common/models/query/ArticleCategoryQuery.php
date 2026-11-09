@@ -7,6 +7,9 @@ use common\models\ArticleCategory;
 use yii\db\ActiveQuery;
 use yii\db\Expression;
 
+/**
+ * @extends ActiveQuery<ArticleCategory>
+ */
 class ArticleCategoryQuery extends ActiveQuery
 {
     /**

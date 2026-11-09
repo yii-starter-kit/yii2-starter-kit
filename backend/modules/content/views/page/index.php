@@ -7,7 +7,7 @@ use yii\helpers\Html;
 
 /**
  * @var yii\web\View $this
- * @var \backend\models\search\PageSearch $searchModel
+ * @var \backend\modules\content\models\search\PageSearch $searchModel
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var common\models\Page $model
  */

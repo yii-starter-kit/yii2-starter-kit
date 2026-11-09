@@ -76,7 +76,7 @@ class User extends ActiveRecord implements IdentityInterface
     /**
      * @return UserQuery
      */
-    public static function find()
+    public static function find(): UserQuery
     {
         return new UserQuery(get_called_class());
     }

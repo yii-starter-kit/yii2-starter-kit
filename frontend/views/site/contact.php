@@ -5,7 +5,7 @@ use yii\captcha\Captcha;
 
 /**
  * @var yii\web\View $this
- * @var yii\bootstrap\ActiveForm $form
+ * @var yii\bootstrap5\ActiveForm $form
  * @var frontend\models\ContactForm $model
  */
 

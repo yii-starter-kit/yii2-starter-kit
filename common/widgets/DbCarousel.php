@@ -22,7 +22,7 @@ use yii\web\AssetManager;
 class DbCarousel extends Carousel
 {
     /**
-     * @var
+     * @var string|null the `widget_carousel.key` to render
      */
     public $key;
 
@@ -63,7 +63,7 @@ class DbCarousel extends Carousel
                 ])
                 ->orderBy(['order' => SORT_ASC]);
             foreach ($query->all() as $k => $item) {
-                /** @var $item \common\models\WidgetCarouselItem */
+                /** @var \common\models\WidgetCarouselItem $item */
                 if ($item->path) {
                     $url = $this->publishItem($item);
                     $items[$k]['content'] = Html::img($url, $this->imageOptions);

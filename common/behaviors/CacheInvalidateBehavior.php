@@ -51,7 +51,7 @@ class CacheInvalidateBehavior extends Behavior
     public $keys = [];
 
     /**
-     * @var
+     * @var \yii\caching\CacheInterface
      */
     private $cache;
 

@@ -11,7 +11,6 @@ use yii\helpers\Inflector;
 
 /**
  * @author Eugene Terentev <eugene@terentev.net>
- * @var array $keys Array of the keyStorage keys to be handled by this model ($key => $config)
  * Example:
  * [
  *   'keys' => [
@@ -42,6 +41,9 @@ class FormModel extends Model
     public $keyStorage = 'keyStorage';
     /**
      * @var array
+     */
+    /**
+     * @var array<string, array<string, mixed>> the keyStorage keys handled by this model ($key => $config)
      */
     protected $keys = [];
     /**

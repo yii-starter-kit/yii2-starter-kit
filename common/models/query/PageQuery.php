@@ -6,6 +6,9 @@ namespace common\models\query;
 use common\models\Page;
 use yii\db\ActiveQuery;
 
+/**
+ * @extends ActiveQuery<Page>
+ */
 class PageQuery extends ActiveQuery
 {
     /**

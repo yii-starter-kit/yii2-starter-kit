@@ -31,7 +31,11 @@ $this->title = Yii::t('frontend', 'Login');
                         <?php echo Html::submitButton(Yii::t('frontend', 'Login'), ['class' => 'btn btn-primary btn-lg w-100', 'name' => 'login-button']) ?>
                     </div>
                     <div class="mb-3">
-                        <?php if (Yii::$app->getModule('user')->shouldBeActivated) : ?>
+                        <?php
+                        /** @var \frontend\modules\user\Module $userModule */
+                        $userModule = Yii::$app->getModule('user');
+                        ?>
+                        <?php if ($userModule->shouldBeActivated) : ?>
                             <?php echo Html::a(Yii::t('frontend', 'Resend my activation email'), ['sign-in/resend-email']) ?>
                         <?php endif; ?>
                         <?php echo Html::a(Yii::t('frontend', 'Need an account? Sign up.'), ['signup']) ?>

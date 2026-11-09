@@ -29,6 +29,8 @@ class JsonValidator extends Validator
         if (!@json_decode($value)) {
             return [$this->message, []];
         }
+
+        return null;
     }
 
     /**

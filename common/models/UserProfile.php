@@ -28,7 +28,7 @@ class UserProfile extends ActiveRecord
     const GENDER_FEMALE = 2;
 
     /**
-     * @var
+     * @var string|null uploaded picture path, set through the `picture` attribute
      */
     public $picture;
 

@@ -17,6 +17,7 @@ class InformationController extends Controller
 
     public function actionIndex()
     {
+        /** @var \Probe\Provider\AbstractUnixProvider|\Probe\Provider\WindowsProvider|null $provider */
         $provider = ProviderFactory::create();
         if ($provider) {
             if (Yii::$app->request->isAjax) {

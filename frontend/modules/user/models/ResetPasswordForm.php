@@ -13,12 +13,12 @@ use yii\base\Model;
 class ResetPasswordForm extends Model
 {
     /**
-     * @var
+     * @var string|null
      */
     public $password;
 
     /**
-     * @var common\models\UserToken
+     * @var \common\models\UserToken
      */
     private $token;
 
@@ -34,7 +34,6 @@ class ResetPasswordForm extends Model
         if (empty($token) || !is_string($token)) {
             throw new InvalidArgumentException('Password reset token cannot be blank.');
         }
-        /** @var UserToken $tokenModel */
         $this->token = UserToken::find()
             ->notExpired()
             ->byType(UserToken::TYPE_PASSWORD_RESET)

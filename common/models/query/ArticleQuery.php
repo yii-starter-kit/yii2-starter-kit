@@ -6,6 +6,9 @@ use common\models\Article;
 use common\models\ArticleCategory;
 use yii\db\ActiveQuery;
 
+/**
+ * @extends ActiveQuery<Article>
+ */
 class ArticleQuery extends ActiveQuery
 {
     /**

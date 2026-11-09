@@ -7,7 +7,7 @@
 # the `allow-plugins` section of `composer.json`); do not include it here as
 # well, PHPStan rejects files that are included twice.
 parameters:
-    level: 1
+    level: 2
     treatPhpDocTypesAsCertain: false
 
     paths:
@@ -30,8 +30,15 @@ parameters:
         - vendor/yiisoft/yii2/log/migrations/m141106_185632_log_init.php
         - vendor/yiisoft/yii2/rbac/migrations/m140506_102106_rbac_init.php
 
+    # `analyseAndScan` for artifacts that hold no symbols we need. `analyse` for the
+    # Codeception output: its generated `*TesterActions` traits must stay discoverable
+    # so the tracked `*Tester` classes resolve, but the tool's own
+    # `@throws ModuleException` tag does not resolve and is not ours to fix.
     excludePaths:
-        - */runtime/*
-        - */web/bundle/*
-        - tests/_output/*
-        - tests/_data/*
+        analyseAndScan:
+            - */runtime/*
+            - */web/bundle/*
+            - tests/_output/*
+            - tests/_data/*
+        analyse:
+            - tests/*/_support/_generated/*

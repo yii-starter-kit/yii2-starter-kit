@@ -72,7 +72,9 @@ class DefaultController extends Controller
         ]);
 
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            $locale = $model->getModel('profile')->locale;
+            /** @var \common\models\UserProfile $profile */
+            $profile = $model->getModel('profile');
+            $locale = $profile->locale;
             Yii::$app->session->setFlash('forceUpdateLocale');
             Yii::$app->session->setFlash('alert', [
                 'options' => ['class' => 'alert-success'],

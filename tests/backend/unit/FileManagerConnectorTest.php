@@ -74,8 +74,8 @@ class FileManagerConnectorTest extends Unit
         $this->assertNotSame(Yii::getAlias('@storage/web'), $root['path']);
         $this->assertSame(['all'], $root['uploadDeny']);
         $this->assertSame(UploadRules::ATTACHMENT_MIME_TYPES, $root['uploadAllow']);
-        $this->assertContains('extract', $options['disabledCommands']);
-        $this->assertContains('netmount', $options['disabledCommands']);
+        $this->assertContains('extract', $root['disabled']);
+        $this->assertContains('netmount', $root['disabled']);
     }
 
     public function testOpenListsFilesWithoutDotFiles()
@@ -119,10 +119,45 @@ class FileManagerConnectorTest extends Unit
 
     public function testExtractIsRefused()
     {
-        $result = $this->exec('extract', ['target' => $this->hashOf('old.txt')]);
+        $zip = new \ZipArchive();
+        $this->assertTrue($zip->open($this->tempRoot . '/bundle.zip', \ZipArchive::CREATE) === true);
+        $zip->addFromString('inside.txt', 'inside');
+        $zip->close();
+
+        $result = $this->exec('extract', ['target' => $this->hashOf('bundle.zip')]);
 
         $this->assertArrayHasKey('error', $result);
-        $this->assertSame([], glob($this->tempRoot . '/*.zip'));
+        $this->assertSame(\elFinder::ERROR_EXTRACT, $result['error'][0]);
+        $this->assertContains(\elFinder::ERROR_PERM_DENIED, (array)$result['error'][2]);
+        $this->assertArrayNotHasKey('added', $result);
+        $this->assertFileDoesNotExist($this->tempRoot . '/inside.txt');
+    }
+
+    public function testOpenReportsExtractAsDisabled()
+    {
+        $result = $this->exec('open', ['init' => 1, 'tree' => 1, 'target' => '']);
+
+        $this->assertContains('extract', $result['options']['disabled']);
+        $this->assertContains('netmount', $result['options']['disabled']);
+    }
+
+    public function testNetmountMountsNothing()
+    {
+        $result = $this->exec('netmount', [
+            'protocol' => 'ftp',
+            'host' => 'ftp.invalid',
+            'path' => '/',
+            'port' => '',
+            'user' => '',
+            'pass' => '',
+            'alias' => '',
+            'options' => [],
+        ]);
+
+        $this->assertArrayHasKey('error', $result);
+        $this->assertSame(\elFinder::ERROR_NETMOUNT, $result['error'][0]);
+        $this->assertContains(\elFinder::ERROR_NETMOUNT_NO_DRIVER, (array)$result['error'][2]);
+        $this->assertArrayNotHasKey('added', $result);
     }
 
     public function testUploadAcceptsAttachmentsOnly()

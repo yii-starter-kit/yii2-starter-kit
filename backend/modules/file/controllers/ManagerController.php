@@ -34,7 +34,6 @@ class ManagerController extends Controller
     public function connectorOptions(): array
     {
         return [
-            'disabledCommands' => ['netmount', 'extract'],
             'connectOptions' => [
                 'filter'
             ],
@@ -42,6 +41,8 @@ class ManagerController extends Controller
                 [
                     'driver' => 'LocalFileSystem',
                     'path' => Yii::getAlias('@storage/web/source'),
+                    // Per-root option: elFinder ignores a top-level `disabledCommands` key.
+                    'disabled' => ['extract', 'netmount'],
                     'URL' => Yii::getAlias('@storageUrl') . '/source',
                     'uploadDeny' => ['all'],
                     'uploadAllow' => UploadRules::ATTACHMENT_MIME_TYPES,

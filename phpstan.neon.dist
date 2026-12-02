@@ -1,7 +1,7 @@
 # There is no baseline. PHPStan must report zero errors at the level declared
 # below, and the level is the ratchet: it is raised only once the whole tree is
-# clean at that level (see .ai/plans/active/*-phpstan-level-7.md). Never lower
-# it, and never reintroduce an `ignoreErrors` block or a baseline file.
+# clean at that level. Never lower it, and never reintroduce an `ignoreErrors`
+# block or a baseline file.
 #
 # The deprecation ruleset is registered by `phpstan/extension-installer` (see
 # the `allow-plugins` section of `composer.json`); do not include it here as
@@ -30,14 +30,16 @@ parameters:
         - vendor/yiisoft/yii2/log/migrations/m141106_185632_log_init.php
         - vendor/yiisoft/yii2/rbac/migrations/m140506_102106_rbac_init.php
 
-    # `analyseAndScan` for artifacts that hold no symbols we need. `analyse` for the
-    # Codeception output: its generated `*TesterActions` traits must stay discoverable
-    # so the tracked `*Tester` classes resolve, but the tool's own
-    # `@throws ModuleException` tag does not resolve and is not ours to fix.
+    # `analyseAndScan` for artifacts that hold no symbols we need, including
+    # `web/assets`, generated symlinks into vendor/ that Yii publishes at runtime.
+    # `analyse` for the Codeception output: its generated `*TesterActions` traits
+    # must stay discoverable so the tracked `*Tester` classes resolve, but the
+    # tool's own `@throws ModuleException` tag does not resolve and is not ours to fix.
     excludePaths:
         analyseAndScan:
             - */runtime/*
             - */web/bundle/*
+            - */web/assets/*
             - tests/_output/*
             - tests/_data/*
         analyse:

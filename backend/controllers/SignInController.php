@@ -4,6 +4,7 @@ namespace backend\controllers;
 
 use backend\models\AccountForm;
 use backend\models\LoginForm;
+use common\validators\UploadRules;
 use Intervention\Image\ImageManager;
 use trntv\filekit\actions\DeleteAction;
 use trntv\filekit\actions\UploadAction;
@@ -34,6 +35,8 @@ class SignInController extends Controller
             'avatar-upload' => [
                 'class' => UploadAction::class,
                 'deleteRoute' => 'avatar-delete',
+                'disableCsrf' => false,
+                'validationRules' => UploadRules::images(),
                 'on afterSave' => function ($event) {
                     $filesystem = $event->filesystem;
                     $path = $event->path;

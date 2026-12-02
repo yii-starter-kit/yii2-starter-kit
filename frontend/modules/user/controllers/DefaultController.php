@@ -3,6 +3,7 @@
 namespace frontend\modules\user\controllers;
 
 use common\base\MultiModel;
+use common\validators\UploadRules;
 use frontend\modules\user\models\AccountForm;
 use Intervention\Image\ImageManager;
 use trntv\filekit\actions\DeleteAction;
@@ -22,6 +23,8 @@ class DefaultController extends Controller
             'avatar-upload' => [
                 'class' => UploadAction::class,
                 'deleteRoute' => 'avatar-delete',
+                'disableCsrf' => false,
+                'validationRules' => UploadRules::images(),
                 'on afterSave' => function ($event) {
                     $filesystem = $event->filesystem;
                     $path = $event->path;

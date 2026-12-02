@@ -26,6 +26,11 @@ class Page extends ActiveRecord
     const STATUS_PUBLISHED = 1;
 
     /**
+     * A view holds a bare file name. Empty means the default view.
+     */
+    const VIEW_PATTERN = '/^[a-z0-9_-]+$/';
+
+    /**
      * @inheritdoc
      */
     public static function tableName()
@@ -80,7 +85,8 @@ class Page extends ActiveRecord
             [['slug'], 'unique'],
             [['slug'], 'string', 'max' => 2048],
             [['title'], 'string', 'max' => 512],
-            [['view'], 'string', 'max' => 255]
+            [['view'], 'string', 'max' => 255],
+            [['view'], 'match', 'pattern' => self::VIEW_PATTERN]
         ];
     }
 

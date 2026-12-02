@@ -17,7 +17,7 @@ use yii\helpers\Html;
 
     <h3 class="timeline-header">
         <?php echo Yii::t('backend', 'New user! {identity} has signed up', [
-            'identity' => Html::a($model->data['public_identity'], ['user/view', 'id' => $model->data['user_id']]),
+            'identity' => Html::a(Html::encode($model->data['public_identity']), ['user/view', 'id' => $model->data['user_id']]),
             'created_at' => Yii::$app->formatter->asDatetime($model->data['created_at'])
         ]) ?>
     </h3>

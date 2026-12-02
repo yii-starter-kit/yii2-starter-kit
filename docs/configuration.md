@@ -13,9 +13,31 @@ only three call sites pass one: `YII_ENV` falls back to `prod`, `DB_CHARSET` to 
 
 | Variable | Values | Effect |
 | --- | --- | --- |
-| `YII_DEBUG` | `true`, `false` | Enables the debug toolbar and Gii, raises the log trace level to 3 and appends timestamps to published assets |
-| `YII_ENV` | `dev`, `prod` | `dev` switches caches to `DummyCache` and sends mail over SMTP. `prod` enables the schema cache, the email log target and `FileCache` |
+| `YII_DEBUG` | `true`, `false` | Enables the debug toolbar and raises the log trace level to 3 |
+| `YII_ENV` | `dev`, `prod` | `dev` enables Gii, appends timestamps to published assets, switches caches to `DummyCache` and sends mail over SMTP. `prod` enables the schema cache, the email log target and `FileCache` |
+| `DEBUG_ALLOWED_IPS` | comma-separated list | Client addresses allowed to open Gii and the debug toolbar, see below. Default `127.0.0.1,::1,10.*,172.16.0.0/12,192.168.*` |
 | `APP_MAINTENANCE` | `1`, `0` | `1` puts the frontend and the API into maintenance mode |
+
+### Gii and the debug toolbar
+
+Gii needs `YII_ENV=dev`, the debug toolbar needs `YII_DEBUG=true`. Both are also limited by client
+address, and `DEBUG_ALLOWED_IPS` is the only list they share. Each entry is an exact address
+(`127.0.0.1`, `::1`), a prefix ending in `*` (`10.*`) or a CIDR range (`172.16.0.0/12`). Spaces
+around entries and empty entries are ignored.
+
+- The default covers loopback and the private ranges, which includes the Docker networks, so Gii
+  and the toolbar open from the host browser on the Docker stack without any change.
+- A client outside the list gets a 403 from both.
+- A variable that is present but empty allows nobody. Remove the line, or leave it out, to get the
+  default list.
+- On a shared or public host, set the list to the addresses you actually use, or run with
+  `YII_ENV=prod` and `YII_DEBUG=false`.
+- Behind a reverse proxy or load balancer on a private network, requests appear to come from the
+  proxy's private address, so narrow the list to the addresses you actually use or turn off
+  development mode.
+
+On the backend, signing in is required in addition to the address check: the access rules no
+longer let guests open the debug routes, so the toolbar does not load on the login page.
 
 ## Application
 
@@ -84,6 +106,34 @@ Configure a real transport before deploying.
 | --- | --- |
 | `GLIDE_SIGN_KEY` | Signing key for Glide image URLs |
 | `GLIDE_MAX_IMAGE_SIZE` | Largest image Glide will process, in bytes |
+
+### Uploads
+
+Every upload endpoint checks the file against an allow-list and requires a valid CSRF token. The
+lists live in `common\validators\UploadRules`.
+
+| List | Extensions |
+| --- | --- |
+| Images | `jpg`, `jpeg`, `png`, `gif`, `webp`. Files must also have a matching image MIME type, so a file that is not an image is refused even if its name ends in `.png` |
+| Attachments | The image extensions plus `pdf`, `doc`, `docx`, `xls`, `xlsx`, `ppt`, `pptx`, `odt`, `ods`, `odp`, `txt`, `csv`, `zip`. Checked by extension only |
+
+| Route | Used for | List |
+| --- | --- | --- |
+| `file/storage/upload` | Article attachments | Attachments |
+| `file/storage/upload-image` | Article thumbnail, carousel item image | Images |
+| `file/storage/upload-imperavi` | Images inserted in the rich-text editor | Images |
+| `sign-in/avatar-upload` (backend), `user/default/avatar-upload` (frontend) | Avatars | Images |
+
+The file manager under `file/manager` is rooted at `storage/web/source` and applies the attachment
+list as well. It refuses names with an executable extension (`php`, `phtml`, `phar`, `php3` to
+`php8`, `pht`, `phps`, `shtml`, `htaccess`) and dot-files, and its `extract` command is disabled.
+
+The upload widgets send the CSRF token themselves: the file-kit widget in the `X-CSRF-Token`
+header, the editor through its `uploadImageFields` option. A custom client has to do the same,
+otherwise the request is answered with 400.
+
+The web servers also refuse to run scripts under `storage/web`, see
+[installation.md](installation.md#web-server-configuration).
 
 ## Cookie keys
 

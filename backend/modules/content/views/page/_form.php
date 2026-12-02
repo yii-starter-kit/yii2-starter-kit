@@ -28,6 +28,7 @@ use yii\helpers\Html;
             'maxHeight' => 400,
             'buttonSource' => true,
             'imageUpload' => Yii::$app->urlManager->createUrl(['/file/storage/upload-imperavi']),
+            'uploadImageFields' => [Yii::$app->request->csrfParam => Yii::$app->request->csrfToken],
         ],
     ]
 ) ?>

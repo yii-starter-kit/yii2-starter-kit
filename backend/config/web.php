@@ -62,17 +62,21 @@ $config = [
                 'actions' => ['error'],
             ],
             [
-                'controllers' => ['debug/default'],
-                'allow' => true,
-                'roles' => ['?'],
-            ],
-            [
                 'controllers' => ['user'],
                 'allow' => true,
                 'roles' => ['administrator'],
             ],
             [
                 'controllers' => ['user'],
+                'allow' => false,
+            ],
+            [
+                'controllers' => ['rbac/*'],
+                'allow' => true,
+                'roles' => ['administrator'],
+            ],
+            [
+                'controllers' => ['rbac/*'],
                 'allow' => false,
             ],
             [

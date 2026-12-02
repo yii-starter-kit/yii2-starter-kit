@@ -13,7 +13,9 @@ Docker stack and a Codeception suite. Contributor rules: [CONTRIBUTING.md](CONTR
 - Install: `make install`, then `make build` for the Docker stack, migrations and assets
 - Test (all): `make test` (Docker) or `make test-local` (local MySQL). Acceptance suites need
   `docker compose exec console php -S 127.0.0.1:8080 -t /app` running first
-- Test (filtered): `docker compose exec console vendor/bin/codecept run <app> [<Test>]`
+- Test (filtered): `docker compose exec console vendor/bin/codecept run -c tests/<app> <suite> [<Test>]`
+  (e.g. `-c tests/backend functional LoginCept`). The root `codeception.yml` uses `include:`, so
+  `codecept run <app>` fails. Suites share one test database: never run two at once
 - Lint: `make lint`; everything a pull request must pass: `make verify`
 - Static analysis: none configured
 - Assets: `npm run build`, `npm run watch`; all targets: `make help`

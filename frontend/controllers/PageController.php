@@ -16,7 +16,9 @@ class PageController extends Controller
             throw new NotFoundHttpException(Yii::t('frontend', 'Page not found'));
         }
 
-        $viewFile = $model->view ?: 'view';
+        $viewFile = $model->view && preg_match(Page::VIEW_PATTERN, $model->view)
+            ? $model->view
+            : 'view';
         return $this->render($viewFile, ['model' => $model]);
     }
 }

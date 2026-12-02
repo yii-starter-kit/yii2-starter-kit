@@ -44,6 +44,7 @@ use rmrevin\yii\fontawesome\FAS;
                         'convertDivs' => false,
                         'removeEmptyTags' => true,
                         'imageUpload' => Yii::$app->urlManager->createUrl(['/file/storage/upload-imperavi']),
+                        'uploadImageFields' => [Yii::$app->request->csrfParam => Yii::$app->request->csrfToken],
                     ],
                 ]
             ) ?>
@@ -51,7 +52,7 @@ use rmrevin\yii\fontawesome\FAS;
             <?php echo $form->field($model, 'thumbnail')->widget(
                 Upload::class,
                 [
-                    'url' => ['/file/storage/upload'],
+                    'url' => ['/file/storage/upload-image'],
                     'maxFileSize' => 5000000, // 5 MiB,
                     'acceptFileTypes' => new JsExpression('/(\.|\/)(gif|jpe?g|png)$/i'),
                 ]

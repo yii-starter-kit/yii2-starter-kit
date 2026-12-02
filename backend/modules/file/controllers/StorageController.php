@@ -4,6 +4,7 @@ namespace backend\modules\file\controllers;
 
 use backend\modules\file\models\search\FileStorageItemSearch;
 use common\models\FileStorageItem;
+use common\validators\UploadRules;
 use trntv\filekit\actions\DeleteAction;
 use trntv\filekit\actions\UploadAction;
 use Yii;
@@ -36,6 +37,14 @@ class StorageController extends Controller
             'upload' => [
                 'class' => UploadAction::class,
                 'deleteRoute' => 'upload-delete',
+                'validationRules' => UploadRules::attachments(),
+                'disableCsrf' => false,
+            ],
+            'upload-image' => [
+                'class' => UploadAction::class,
+                'deleteRoute' => 'upload-delete',
+                'validationRules' => UploadRules::images(),
+                'disableCsrf' => false,
             ],
             'upload-delete' => [
                 'class' => DeleteAction::class,
@@ -45,7 +54,8 @@ class StorageController extends Controller
                 'fileparam' => 'file',
                 'responseUrlParam' => 'filelink',
                 'multiple' => false,
-                'disableCsrf' => true,
+                'validationRules' => UploadRules::images(),
+                'disableCsrf' => false,
             ],
         ];
     }

@@ -6,6 +6,7 @@ Docker stack and a Codeception suite. Contributor rules: [CONTRIBUTING.md](CONTR
 
 ## Stack
 - PHP `^8.4` (CI runs 8.4 and 8.5), Yii `^2.0.55`, MySQL 8.4
+- Bootstrap 5 (`yiisoft/yii2-bootstrap5`), AdminLTE 4 in the backend
 - Node 24, webpack 5, LESS
 - Codeception 5, Docker Compose v2 (`yiisoftware/yii2-php:8.4-fpm-latest`, Mailpit)
 
@@ -17,11 +18,16 @@ Docker stack and a Codeception suite. Contributor rules: [CONTRIBUTING.md](CONTR
   (e.g. `-c tests/backend functional LoginCept`). The root `codeception.yml` uses `include:`, so
   `codecept run <app>` fails. Suites share one test database: never run two at once
 - Lint: `make lint`; everything a pull request must pass: `make verify`
-- Static analysis: none configured
+- Code checks: `docker compose exec console composer <script>` with `lint` (PHP syntax; not the same
+  as `make lint`), `static` (PHPStan level 2, no baseline), `cs` (PHPCS, `Yii2` ruleset; not clean
+  yet) and `cs-fix` (phpcbf). `make verify` does not run them
 - Assets: `npm run build`, `npm run watch`; all targets: `make help`
 
 ## Standards
-- PSR-12 and Yii 2 conventions; `.editorconfig` for whitespace. No formatter configured.
+- PSR-12 and Yii 2 conventions; `.editorconfig` for whitespace.
+- PHPStan's level only goes up. Never add a baseline, `ignoreErrors` or ignore comments.
+- Configuration reads the environment through `common\helpers\Env`. There are no global helper
+  functions.
 - Conventional Commits, enforced by `commitlint.config.js`: lower-case scope, header up to 100
   characters. Commits on `main` are signed.
 - Branches: `feat/`, `fix/`, `chore/`, `docs/`, `ci/`.

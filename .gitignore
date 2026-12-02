@@ -38,3 +38,11 @@ tests/*/_support/_generated/
 
 # AI
 /.ai
+
+# AI agents: local tool state and maintainers' local specs (see docs/adr/0001)
+/specs/
+.claude/settings.local.json
+.claude/agent-memory-local/
+.kilo/agent-manager.json
+.kilo/worktrees/
+.kilocode/agent-manager.json

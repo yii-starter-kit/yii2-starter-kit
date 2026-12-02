@@ -2,6 +2,8 @@ name: commits
 
 on:
   pull_request:
+    # `edited` re-runs the checks when the title changes.
+    types: [opened, edited, synchronize, reopened]
 
 permissions:
   contents: read
@@ -15,3 +17,23 @@ jobs:
         with:
           fetch-depth: 0
       - uses: wagoid/commitlint-github-action@v6
+
+  # A squash merge of several commits uses the pull request title as the commit
+  # subject on main, so the title has to pass the same rules as a commit.
+  title:
+    name: Pull request title
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      - name: Lint the title with commitlint
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$TITLE" | npx --no -- commitlint

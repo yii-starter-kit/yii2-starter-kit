@@ -245,7 +245,7 @@ release flow to cut a patch release.
 | Workflow | Checks |
 | --- | --- |
 | `main.yml` | PHP 8.4 and 8.5 against MySQL 8.4, `composer validate --strict`, `composer audit --locked`, Codeception, `npm ci` + `npm audit --audit-level=high` + `npm run build` |
-| `commits.yml` | every commit in the pull request passes commitlint |
+| `commits.yml` | every commit in the pull request passes commitlint, and so does the pull request title, which becomes the commit subject when several commits are squashed |
 | `release.yml` | on a pushed `x.y.z` tag: checks the tag matches `CHANGELOG.md`, then creates the GitHub release |
 
 ## Tooling

@@ -76,6 +76,15 @@ $config = [
                 'allow' => false,
             ],
             [
+                'controllers' => ['rbac/*'],
+                'allow' => true,
+                'roles' => ['administrator'],
+            ],
+            [
+                'controllers' => ['rbac/*'],
+                'allow' => false,
+            ],
+            [
                 'allow' => true,
                 'roles' => ['manager', 'administrator'],
             ],

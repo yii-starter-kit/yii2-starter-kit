@@ -297,6 +297,7 @@ $logEntries[] = [
                             'icon' => FAS::icon('user-shield', ['class' => ['nav-icon']]),
                             'options' => ['class' => 'nav-item has-treeview'],
                             'active' => (Yii::$app->controller->module->id == 'rbac'),
+                            'visible' => Yii::$app->user->can('administrator'),
                             'items' => [
                                 [
                                     'label' => Yii::t('backend', 'Assignments'),

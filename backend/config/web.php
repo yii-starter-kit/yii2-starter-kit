@@ -62,11 +62,6 @@ $config = [
                 'actions' => ['error'],
             ],
             [
-                'controllers' => ['debug/default'],
-                'allow' => true,
-                'roles' => ['?'],
-            ],
-            [
                 'controllers' => ['user'],
                 'allow' => true,
                 'roles' => ['administrator'],

@@ -42,7 +42,7 @@ class Article extends ActiveRecord
     /**
      * A view holds a bare file name. Empty means the default view.
      */
-    const VIEW_PATTERN = '/^[a-z0-9_-]+$/';
+    const VIEW_PATTERN = '/^[a-z0-9_-]+$/D';
 
     /**
      * @var array

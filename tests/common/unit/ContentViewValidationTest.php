@@ -23,6 +23,7 @@ class ContentViewValidationTest extends Unit
             ['../x'],
             ['a/b'],
             ['x.php'],
+            ["view\n"],
         ];
     }
 

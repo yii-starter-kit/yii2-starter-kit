@@ -42,7 +42,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 [
                     'attribute' => 'key',
                     'value' => function ($model) {
-                        return Html::a($model->key, ['update', 'id' => $model->id]);
+                        return Html::a(Html::encode($model->key), ['update', 'id' => $model->id]);
                     },
                     'format' => 'raw',
                 ],

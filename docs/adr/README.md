@@ -31,3 +31,4 @@ Bug fixes, routine upgrades and anything the commit message already explains do 
 | ADR | Decision | Status |
 | --- | --- | --- |
 | [0001](0001-agent-workflow.md) | AI agent instructions and spec-driven work | proposed |
+| [0002](0002-advisories-without-cves.md) | Security advisories without CVEs | proposed |

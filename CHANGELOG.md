@@ -5,6 +5,68 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.0.2] - 2026-12-02
+
+A hardening release. Read "Upgrading from 5.0.1 to 5.0.2" in
+`docs/upgrade-5.0.md` before deploying: it lists the new environment variable,
+the web server changes to copy into your own configuration, and a check to run
+on existing uploads.
+
+### Added
+
+- `DEBUG_ALLOWED_IPS` decides which addresses may open Gii and the debug
+  toolbar. It takes IPs, `*` prefixes or CIDR ranges, and defaults to loopback
+  and private networks (`127.0.0.1,::1,10.*,172.16.0.0/12,192.168.*`), so the
+  Docker setup keeps working. An empty value allows nobody. Behind a reverse
+  proxy on a private network, narrow it.
+- `file/storage/upload-image`, an images-only upload action, now used for
+  article thumbnails and carousel images.
+- Release automation: `make changelog`, `make release` and `make tag`, with
+  commit messages and pull request titles linted by commitlint in CI.
+- `AGENTS.md` as the single instructions file for coding agents, a policy for
+  AI-assisted contributions, the ADR format in `docs/adr/`, and a trust model
+  and report requirements in `SECURITY.md`.
+
+### Changed
+
+- The backend `rbac` module and its menu are for administrators only. The rule
+  is enforced by the backend access rules and by the module itself.
+- Uploads are checked against allow-lists in `common\validators\UploadRules`.
+  Thumbnails, carousel images, editor images and avatars accept jpg, jpeg, png,
+  gif and webp, with the content type checked as well. Attachments also accept
+  pdf, office documents, txt, csv and zip. Every upload action now requires the
+  CSRF token; the bundled widgets send it, custom upload clients must send
+  `X-CSRF-Token`.
+- The backend file manager is rooted at `storage/web/source` instead of
+  `storage/web`. It accepts only the attachment types, refuses executable and
+  hidden file names, and no longer extracts archives.
+- The storage nginx server runs only `storage/web/index.php`; any other `.php`
+  file under storage is refused. `storage/web/source/.htaccess` does the same on
+  Apache and needs `AllowOverride` to include `Options` and `FileInfo`.
+- `docker/nginx/vhost_single_domain.conf` serves only `frontend/web`,
+  `backend/web` and `storage/web`. The rest of the project tree, including
+  runtime logs, configuration and `vendor/`, returns 404.
+- The backend no longer opens the debug toolbar's routes to guests.
+- Article and page `view` values must be plain view names
+  (`^[a-z0-9_-]+$`). A stored value that does not match renders the default
+  view.
+- Article attachments can be downloaded only while their article is published.
+
+### Fixed
+
+- Backend pages printed some user-controlled text without encoding it: the
+  widget text, menu and carousel grids, the log detail page, the timeline and
+  the user menu. All of it is encoded now.
+- `/content/page/create` in the backend failed because its view did not exist.
+- Dependency updates: `symfony/http-foundation` 7.4.25 and `symfony/yaml`
+  8.1.13; `cross-spawn`, `serialize-javascript` and `terser` in the frontend
+  build.
+- The release tag pattern is anchored and the signing checklist in the pull
+  request template is corrected.
+- `docs/testing.md` and `AGENTS.md` showed `codecept run <app>`, which does not
+  work with the root configuration. They now use
+  `codecept run -c tests/<app> <suite>`. The backend unit suite boots again.
+
 ## [5.0.1] - 2026-10-22
 
 ### Added

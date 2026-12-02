@@ -23,7 +23,7 @@ use rmrevin\yii\fontawesome\FAS;
             <?php echo $form->field($model, 'image')->widget(
                 \trntv\filekit\widget\Upload::class,
                 [
-                    'url' => ['/file/storage/upload'],
+                    'url' => ['/file/storage/upload-image'],
                 ]
             ) ?>
 

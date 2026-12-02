@@ -3,6 +3,7 @@
 namespace backend\modules\file\controllers;
 
 use alexantr\elfinder\ConnectorAction;
+use common\validators\UploadRules;
 use Yii;
 use yii\web\Controller;
 
@@ -19,23 +20,47 @@ class ManagerController extends Controller
         return [
             'connector' => [
                 'class' => ConnectorAction::class,
-                'options' => [
-                    'disabledCommands' => ['netmount'],
-                    'connectOptions' => [
-                        'filter'
-                    ],
-                    'roots' => [
+                'options' => $this->connectorOptions(),
+            ]
+        ];
+    }
+
+    /**
+     * elFinder connector options. The file manager sees only `storage/web/source`, accepts only
+     * attachment MIME types and refuses executable or hidden file names.
+     *
+     * @return array
+     */
+    public function connectorOptions(): array
+    {
+        return [
+            'disabledCommands' => ['netmount', 'extract'],
+            'connectOptions' => [
+                'filter'
+            ],
+            'roots' => [
+                [
+                    'driver' => 'LocalFileSystem',
+                    'path' => Yii::getAlias('@storage/web/source'),
+                    'URL' => Yii::getAlias('@storageUrl') . '/source',
+                    'uploadDeny' => ['all'],
+                    'uploadAllow' => UploadRules::ATTACHMENT_MIME_TYPES,
+                    'uploadOrder' => ['deny', 'allow'],
+                    'acceptedName' => static function ($name) {
+                        return !UploadRules::isExecutableName((string)$name);
+                    },
+                    'attributes' => [
                         [
-                            'driver' => 'LocalFileSystem',
-                            'path' => Yii::getAlias('@storage/web'),
-                            'URL' => Yii::getAlias('@storageUrl'),
-                            'uploadDeny' => [
-                                'text/x-php', 'text/php', 'application/x-php', 'application/php'
-                            ],
+                            // Hide and lock dot-files at any depth.
+                            'pattern' => '~(^|/)\.~',
+                            'read' => false,
+                            'write' => false,
+                            'hidden' => true,
+                            'locked' => true,
                         ],
                     ],
                 ],
-            ]
+            ],
         ];
     }
 

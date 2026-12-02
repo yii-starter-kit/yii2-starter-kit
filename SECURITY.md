@@ -19,7 +19,7 @@ Use GitHub's private reporting form instead:
 <https://github.com/yii-starter-kit/yii2-starter-kit/security/advisories/new>
 
 That opens a private advisory visible only to the maintainers, where a fix can
-be prepared and a CVE requested before anything becomes public. The maintainer
+be prepared before anything becomes public. The maintainer
 who receives the report is Victor Gonzalez, [victor@vgr.cl](mailto:victor@vgr.cl).
 
 A report must include:
@@ -39,13 +39,15 @@ Expect an acknowledgement within a few days. Once a fix is ready it is released
 as a patch version, and you are credited in the advisory unless you prefer
 otherwise.
 
-## Triage, severity and CVEs
+## Triage, severity and advisories
 
 - Maintainers decide whether a report is valid and set its severity with
   CVSS 3.1. The severity chosen in the report form is not kept.
-- A CVE is requested only for a confirmed vulnerability fixed in a release.
+- A confirmed vulnerability is fixed in a patch release and then published as a
+  GitHub security advisory, identified by its GHSA ID. The project does not
+  request CVEs; see [ADR 0002](docs/adr/0002-advisories-without-cves.md).
 - Reports that are out of scope, duplicates of an open or published advisory,
-  or not reproducible on a supported release are closed without a CVE or
+  or not reproducible on a supported release are closed without an advisory or
   credit, with a link to the section of this policy that applies.
 - Accounts that repeatedly submit out-of-scope reports may be blocked from the
   organisation.

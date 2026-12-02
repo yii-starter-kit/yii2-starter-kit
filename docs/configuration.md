@@ -32,6 +32,9 @@ around entries and empty entries are ignored.
   default list.
 - On a shared or public host, set the list to the addresses you actually use, or run with
   `YII_ENV=prod` and `YII_DEBUG=false`.
+- Behind a reverse proxy or load balancer on a private network, requests appear to come from the
+  proxy's private address, so narrow the list to the addresses you actually use or turn off
+  development mode.
 
 On the backend, signing in is required in addition to the address check: the access rules no
 longer let guests open the debug routes, so the toolbar does not load on the login page.

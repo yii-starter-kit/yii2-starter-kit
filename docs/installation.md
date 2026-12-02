@@ -162,6 +162,11 @@ Setting the variable to an empty value allows nobody. See
 [configuration.md](configuration.md#gii-and-the-debug-toolbar) for the details, and keep
 `YII_ENV=prod` and `YII_DEBUG=false` on production.
 
+Behind a reverse proxy or load balancer on a private network, every request appears to come from
+the proxy's private address, so the default list does not keep Gii and the toolbar private on such
+hosts. Narrow `DEBUG_ALLOWED_IPS` to the addresses you actually use, or turn off development mode,
+in that case.
+
 ## Single domain installation
 
 The default setup uses one subdomain per application. To serve everything from one host, change the

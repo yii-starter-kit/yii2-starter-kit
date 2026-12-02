@@ -1,0 +1,29 @@
+# Uploaded files are data, never scripts. Nothing in this directory runs.
+
+# mod_php only: a bare php_flag is a server error under PHP-FPM.
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+
+RemoveHandler .php .phtml .phar .php3 .php4 .php5 .php6 .php7 .php8 .pht .phps .shtml
+RemoveType .php .phtml .phar .php3 .php4 .php5 .php6 .php7 .php8 .pht .phps .shtml
+
+Options -ExecCGI
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "(?i)\.(php|phtml|phar|php3|php4|php5|php6|php7|php8|pht|phps|shtml|htaccess)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "(?i)\.(php|phtml|phar|php3|php4|php5|php6|php7|php8|pht|phps|shtml|htaccess)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>

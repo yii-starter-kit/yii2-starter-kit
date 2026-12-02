@@ -40,6 +40,11 @@ class Article extends ActiveRecord
     const STATUS_DRAFT     = 0;
 
     /**
+     * A view holds a bare file name. Empty means the default view.
+     */
+    const VIEW_PATTERN = '/^[a-z0-9_-]+$/D';
+
+    /**
      * @var array
      */
     public $attachments;
@@ -128,6 +133,7 @@ class Article extends ActiveRecord
             [['thumbnail_base_url', 'thumbnail_path'], 'string', 'max' => 1024],
             [['title'], 'string', 'max' => 512],
             [['view', 'slug'], 'string', 'max' => 255],
+            [['view'], 'match', 'pattern' => self::VIEW_PATTERN],
             [['attachments', 'thumbnail'], 'safe'],
         ];
     }

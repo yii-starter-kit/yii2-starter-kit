@@ -3,6 +3,8 @@
  * @author Eugene Terentev <eugene@terentev.net>
  * @var $model common\models\TimelineEvent
  */
+
+use yii\helpers\Html;
 ?>
 <div class="timeline-item">
     <span class="time">
@@ -16,13 +18,13 @@
     <div class="timeline-body">
         <dl>
             <dt><?php echo Yii::t('backend', 'Application') ?>:</dt>
-            <dd><?php echo $model->application ?></dd>
+            <dd><?php echo Html::encode($model->application) ?></dd>
 
             <dt><?php echo Yii::t('backend', 'Category') ?>:</dt>
-            <dd><?php echo $model->category ?></dd>
+            <dd><?php echo Html::encode($model->category) ?></dd>
 
             <dt><?php echo Yii::t('backend', 'Event') ?>:</dt>
-            <dd><?php echo $model->event ?></dd>
+            <dd><?php echo Html::encode($model->event) ?></dd>
 
             <dt><?php echo Yii::t('backend', 'Date') ?>:</dt>
             <dd><?php echo Yii::$app->formatter->asDatetime($model->created_at) ?></dd>

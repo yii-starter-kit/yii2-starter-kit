@@ -52,7 +52,9 @@ class ArticleController extends Controller
             throw new NotFoundHttpException;
         }
 
-        $viewFile = $model->view ?: 'view';
+        $viewFile = $model->view && preg_match(Article::VIEW_PATTERN, $model->view)
+            ? $model->view
+            : 'view';
         return $this->render($viewFile, [
             'model' => $model,
             'archive' => Article::find()->getFullArchive()->limit(self::ARCHIVE_MONTHS_COUNT)->asArray()->all(),
@@ -70,6 +72,14 @@ class ArticleController extends Controller
     {
         $model = ArticleAttachment::findOne($id);
         if (!$model) {
+            throw new NotFoundHttpException;
+        }
+
+        $isPublishedArticle = Article::find()
+            ->published()
+            ->andWhere([Article::tableName() . '.id' => $model->article_id])
+            ->exists();
+        if (!$isPublishedArticle) {
             throw new NotFoundHttpException;
         }
 

@@ -7,6 +7,11 @@ Gii is registered only when `YII_ENV=dev`, on the frontend and on the backend:
 - http://yii2-starter-kit.localhost/gii
 - http://backend.yii2-starter-kit.localhost/gii
 
+Access is also limited by client address through `DEBUG_ALLOWED_IPS` in `.env`. The default
+covers loopback and the private ranges, which includes the Docker networks, so Gii opens from the
+host browser on the Docker stack. A client outside the list gets a 403; add its address to the
+list to let it in. See [configuration.md](configuration.md#gii-and-the-debug-toolbar).
+
 ## 2. How do I enable email activation?
 
 Set `shouldBeActivated` to `true` in the `user` module configuration in `frontend/config/web.php`.

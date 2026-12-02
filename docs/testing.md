@@ -73,11 +73,28 @@ suite from a second terminal.
     docker compose exec console vendor/bin/codecept run
     ```
 
-Run one application or one test by appending a suite name and a path:
+The root `codeception.yml` includes one configuration per application, so a suite is selected with
+`-c tests/<app>` and the suite name. The form `codecept run <app> [<Test>]` does not work. Run one
+suite, or one test of a suite, like this:
 
 ```bash
-docker compose exec console vendor/bin/codecept run backend
-docker compose exec console vendor/bin/codecept run frontend ArticleCest
+docker compose exec console vendor/bin/codecept run -c tests/backend functional
+docker compose exec console vendor/bin/codecept run -c tests/frontend functional ArticleCest
+docker compose exec console vendor/bin/codecept run -c tests/common unit UploadRulesTest
 ```
+
+`<Test>` is a test class name, with or without `.php`. These suites exist:
+
+| Application | Suites |
+| --- | --- |
+| `api` | `functional` |
+| `backend` | `unit`, `functional`, `acceptance` |
+| `common` | `unit` |
+| `console` | `unit` (no tests yet) |
+| `frontend` | `unit` (no tests yet), `functional`, `acceptance` |
+
+The acceptance suites need the web server from step 5 above. Functional tests and the unit tests
+that touch the database share one test database, so do not run two Codeception processes at the
+same time.
 
 Failures, screenshots and reports land in `tests/_output`.

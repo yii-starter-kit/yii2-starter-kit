@@ -34,7 +34,7 @@ $this->params['breadcrumbs'][] = $this->title;
         [
             'attribute' => 'message',
             'format' => 'raw',
-            'value' => Html::tag('pre', $model->message, ['style' => 'white-space: pre-wrap']),
+            'value' => Html::tag('pre', Html::encode($model->message), ['style' => 'white-space: pre-wrap']),
         ],
     ],
 ]) ?>

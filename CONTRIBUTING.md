@@ -68,6 +68,24 @@ Branch prefixes: `feat/`, `fix/`, `chore/`, `docs/` and `ci/`. The allowed commi
 changelog sections are in [development-workflow.md](docs/development-workflow.md). That page also
 documents the release flow, which only maintainers run.
 
+## AI-assisted contributions
+
+You may use AI tools to write code, tests or documentation. You remain the author of what you
+submit:
+
+- Understand every change in your pull request and be ready to explain it in review.
+- Run `make verify` yourself before you push. Do not submit code you have not run.
+- Say so in the pull request when an AI tool wrote a substantial part of the change, beyond
+  autocomplete, and name the tool. Disclosure does not count against the pull request; it tells
+  the reviewer where to look closer.
+- Keep the change small enough for a person to review. Large generated rewrites, mass
+  reformatting and refactors nobody asked for may be closed.
+- A person opens issues and pull requests and answers review comments. Accounts that post
+  agent output without a human behind it may be blocked. Dependabot is the exception.
+- You must have the right to submit the change under the project's BSD license.
+
+Coding agents read [AGENTS.md](AGENTS.md) for the commands and conventions described here.
+
 ## Reporting bugs and requesting features
 
 Use the templates in `.github/ISSUE_TEMPLATE`. Include the PHP, MySQL and Node versions, the steps

@@ -129,6 +129,39 @@ embedded DNS and uses compose service names. Adapt these lines before using it e
   `fastcgi_pass unix:/run/php/php8.4-fpm.sock;`;
 - point `root` at your checkout instead of `/app`.
 
+Keep the PHP rules of the storage server when you adapt the file. Uploaded files live in
+`storage/web/source` and must never run as scripts:
+
+- nginx: in the storage `server` block only `location = /index.php` is passed to PHP-FPM, and
+  `location ~ \.php$` answers 403 for any other script. Do not replace the exact location with a
+  generic `\.php$` one.
+- Apache: `storage/web/source/.htaccess` turns script handling off for that directory and denies
+  access to files with script extensions. Apache has to read it, so the directory needs
+  `AllowOverride` with at least `Options` and `FileInfo` (`AllowOverride All` works). Without
+  them Apache answers 500 for files in `storage/web/source`, which fails closed. The file is
+  tracked even though the rest of the directory is gitignored.
+- Other servers: run PHP only for `storage/web/index.php`.
+
+## Gii and the debug toolbar
+
+On a development setup (`YII_ENV=dev`, `YII_DEBUG=true`) Gii is available at `/gii` on the
+frontend and the backend, and the debug toolbar is loaded on both. Both are limited by client
+address through `DEBUG_ALLOWED_IPS` in `.env`. By default that is loopback and the private
+ranges, which covers the Docker stack, so they open from the host browser without any change. On
+the backend you also have to be signed in.
+
+Change the list when you reach the application from another address, for example a development
+server on your network that is not in a private range:
+
+```ini
+DEBUG_ALLOWED_IPS=127.0.0.1,::1,203.0.113.7
+```
+
+Entries can be exact addresses, `*` prefixes or CIDR ranges. A client outside the list gets a 403.
+Setting the variable to an empty value allows nobody. See
+[configuration.md](configuration.md#gii-and-the-debug-toolbar) for the details, and keep
+`YII_ENV=prod` and `YII_DEBUG=false` on production.
+
 ## Single domain installation
 
 The default setup uses one subdomain per application. To serve everything from one host, change the
@@ -147,14 +180,36 @@ Save the file. The applications read `.env` on each request, so the change takes
 restart, and they are reachable at `/`, `/backend/web` and `/storage/web` on the same host. Avoid
 reloading with `make down`, which discards the database.
 
-Then adjust the web server. `docker/nginx/vhost_single_domain.conf` shows the shape of that
-configuration, with three caveats:
+Then adjust the web server. `docker/nginx/vhost_single_domain.conf` is the reference
+configuration. It serves only the public `web` directories and runs only the entry scripts as PHP:
 
-- it is Docker-oriented (`root /app`), so point `root` at your checkout;
-- its `fastcgi_pass php-fpm` upstream still names the retired `app` service, so replace it with
-  your PHP-FPM socket or the `console` service;
-- it does not serve the API. If you need the API on the same host, set `API_HOST_INFO` to that host
-  with an `API_BASE_URL` prefix and add the matching location block.
+- the frontend is served from `root /app/frontend/web` at `/`, with `/index.php` as its entry
+  script;
+- the backend and the storage application are served under `/backend/web/` and `/storage/web/`,
+  each with its own `index.php` entry script;
+- everything else under `/backend` and `/storage` answers 404, and so does any other `.php` file
+  anywhere. Configuration, runtime files, `vendor` and the other directories of the checkout are
+  not reachable;
+- dot-files, such as `.env` and `.htaccess`, are denied.
+
+Open the backend at `/backend/web/`, with the trailing slash. Glide image URLs use the
+`/storage/web/cache/` prefix, which matches `STORAGE_BASE_URL=/storage/web`.
+
+Adapt these parts of the file:
+
+- the paths are Docker-oriented: `root /app/frontend/web` for the server and `root /app` in the
+  backend and storage locations. Point them at your checkout;
+- the `php-fpm` upstream at the end of the file still names the retired `app` service
+  (`server app:9000`), so replace it with your PHP-FPM socket or with a service that runs PHP-FPM
+  with the checkout mounted at `/app`, for example `frontend:9000` in the Docker stack. The
+  Docker stack does not mount this file, so you wire it in yourself;
+- it does not serve the API. If you need the API on the same host, set `API_HOST_INFO` to that
+  host with an `API_BASE_URL` prefix and add the matching location block, restricted to the
+  API's `web` directory and entry script in the same way.
+
+Apply the same rules to any other server you write: PHP runs for the three entry scripts only,
+and only the `web` directories are served. The storage notes under
+[Web server configuration](#web-server-configuration) apply here as well.
 
 ## Demo data
 

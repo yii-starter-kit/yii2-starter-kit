@@ -12,8 +12,8 @@ class WidgetGridEncodingCest
 {
     private const ADMINISTRATOR_ID = 1;
 
-    private const PAYLOAD = '<img src=x onerror=alert(1)>';
-    private const ENCODED_PAYLOAD = '&lt;img src=x onerror=alert(1)&gt;';
+    private const MARKUP = '<img src=x onerror=alert(1)>';
+    private const ENCODED_MARKUP = '&lt;img src=x onerror=alert(1)&gt;';
 
     private const TEXT_KEY = 'encoding-check-text';
     private const MENU_KEY = 'encoding-check-menu';
@@ -39,7 +39,7 @@ class WidgetGridEncodingCest
 
         $db->createCommand()->insert('{{%widget_text}}', [
             'key' => self::TEXT_KEY,
-            'title' => self::PAYLOAD,
+            'title' => self::MARKUP,
             'body' => 'body',
             'status' => 1,
             'created_at' => $now,
@@ -48,30 +48,30 @@ class WidgetGridEncodingCest
 
         $db->createCommand()->insert('{{%widget_menu}}', [
             'key' => self::MENU_KEY,
-            'title' => self::PAYLOAD,
+            'title' => self::MARKUP,
             'items' => '[]',
             'status' => 1,
         ])->execute();
 
         $db->createCommand()->insert('{{%widget_carousel}}', [
-            'key' => self::PAYLOAD,
+            'key' => self::MARKUP,
             'status' => 1,
         ])->execute();
 
         $I->amOnPage('/widget/text/index');
         $I->seeResponseCodeIs(200);
-        $I->seeInSource(self::ENCODED_PAYLOAD);
-        $I->dontSeeInSource(self::PAYLOAD);
+        $I->seeInSource(self::ENCODED_MARKUP);
+        $I->dontSeeInSource(self::MARKUP);
 
         $I->amOnPage('/widget/menu/index');
         $I->seeResponseCodeIs(200);
-        $I->seeInSource(self::ENCODED_PAYLOAD);
-        $I->dontSeeInSource(self::PAYLOAD);
+        $I->seeInSource(self::ENCODED_MARKUP);
+        $I->dontSeeInSource(self::MARKUP);
 
         $I->amOnPage('/widget/carousel/index');
         $I->seeResponseCodeIs(200);
-        $I->seeInSource(self::ENCODED_PAYLOAD);
-        $I->dontSeeInSource(self::PAYLOAD);
+        $I->seeInSource(self::ENCODED_MARKUP);
+        $I->dontSeeInSource(self::MARKUP);
     }
 
     public function logDetailEncodesMessage(FunctionalTester $I)
@@ -84,15 +84,15 @@ class WidgetGridEncodingCest
             'category' => self::LOG_CATEGORY,
             'log_time' => time(),
             'prefix' => 'encoding-check',
-            'message' => self::PAYLOAD,
+            'message' => self::MARKUP,
         ])->execute();
 
         $id = (int)$db->getLastInsertID();
 
         $I->amOnPage('/system/log/view?id=' . $id);
         $I->seeResponseCodeIs(200);
-        $I->seeInSource(self::ENCODED_PAYLOAD);
-        $I->dontSeeInSource(self::PAYLOAD);
+        $I->seeInSource(self::ENCODED_MARKUP);
+        $I->dontSeeInSource(self::MARKUP);
     }
 
     private function deleteRows(): void
@@ -101,7 +101,7 @@ class WidgetGridEncodingCest
 
         $db->createCommand()->delete('{{%widget_text}}', ['key' => self::TEXT_KEY])->execute();
         $db->createCommand()->delete('{{%widget_menu}}', ['key' => self::MENU_KEY])->execute();
-        $db->createCommand()->delete('{{%widget_carousel}}', ['key' => self::PAYLOAD])->execute();
+        $db->createCommand()->delete('{{%widget_carousel}}', ['key' => self::MARKUP])->execute();
         $db->createCommand()->delete('{{%system_log}}', ['category' => self::LOG_CATEGORY])->execute();
     }
 }

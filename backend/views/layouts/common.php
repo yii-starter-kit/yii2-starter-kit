@@ -36,7 +36,7 @@ $logEntries = [
 ];
 foreach (SystemLog::find()->orderBy(['log_time' => SORT_DESC])->limit(5)->all() as $logEntry) {
     $logEntries[] = [
-        'label' => FAS::icon('exclamation-triangle', ['class' => [$logEntry->level === Logger::LEVEL_ERROR ? 'text-red' : 'text-yellow']]). ' '. $logEntry->category,
+        'label' => FAS::icon('exclamation-triangle', ['class' => [$logEntry->level === Logger::LEVEL_ERROR ? 'text-red' : 'text-yellow']]). ' '. Html::encode($logEntry->category),
         'url' => ['/system/log/view', 'id' => $logEntry->id]
     ];
     $logEntries[] = '<div class="dropdown-divider"></div>';
@@ -107,14 +107,14 @@ $logEntries[] = [
                 '<li class="nav-item dropdown user-menu">
                     <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
                         '.Html::img(Yii::$app->user->identity->userProfile->getAvatar('/img/anonymous.png'), ['class' => ['img-circle', 'elevation-2', 'bg-white', 'user-image'], 'alt' => 'User image']).'
-                        '.Html::tag('span', Yii::$app->user->identity->publicIdentity, ['class' => ['d-none', 'd-md-inline']]).'
+                        '.Html::tag('span', Html::encode(Yii::$app->user->identity->publicIdentity), ['class' => ['d-none', 'd-md-inline']]).'
                     </a>
                     <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
                         <!-- User image -->
                         <li class="user-header bg-primary">
                             '.Html::img(Yii::$app->user->identity->userProfile->getAvatar('/img/anonymous.png'), ['class' => ['img-circle', 'elevation-2', 'bg-white'], 'alt' => 'User image']).'
                             <p>
-                                '.Yii::$app->user->identity->publicIdentity.'
+                                '.Html::encode(Yii::$app->user->identity->publicIdentity).'
                                 <small>'.Yii::t('backend', 'Member since {0, date, short}', Yii::$app->user->identity->created_at).'</small>
                             </p>
                         </li>
@@ -171,7 +171,7 @@ $logEntries[] = [
                     ) ?>
                 </div>
                 <div class="info">
-                    <a href="#" class="d-block"><?php echo Yii::$app->user->identity->publicIdentity ?></a>
+                    <a href="#" class="d-block"><?php echo Html::encode(Yii::$app->user->identity->publicIdentity) ?></a>
                 </div>
             </div>
             <!-- /sidebar user panel -->

@@ -17,7 +17,7 @@ use yii\helpers\Html;
 
     <h3 class="timeline-header">
         <?php echo Yii::t('backend', '{identity} has been deleted', [
-            'identity' => Html::tag('b', $model->data['public_identity']),
+            'identity' => Html::tag('b', Html::encode($model->data['public_identity'])),
             'deleted_at' => Yii::$app->formatter->asDatetime($model->data['deleted_at'])
         ]) ?>
     </h3>

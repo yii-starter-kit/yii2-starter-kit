@@ -2,7 +2,9 @@
 
 namespace tests\common\_support;
 
+use Codeception\Exception\ModuleException;
 use Codeception\Module;
+use Codeception\Module\Yii2;
 use yii\base\Event;
 use yii\web\Controller;
 use yii\web\UploadedFile;
@@ -37,7 +39,11 @@ class UploadHelper extends Module
         // The Yii2 connector keeps the application between requests, so drop cached instances.
         UploadedFile::reset();
         try {
-            $this->getModule('Yii2')->_request('POST', $uri, $params, $files);
+            $module = $this->getModule('Yii2');
+            if (!$module instanceof Yii2) {
+                throw new ModuleException($module, 'The Yii2 module is required to send the request');
+            }
+            $module->_request('POST', $uri, $params, $files);
         } finally {
             Event::off(Controller::class, Controller::EVENT_BEFORE_ACTION, $restoreTypes);
             UploadedFile::reset();

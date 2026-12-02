@@ -4,6 +4,7 @@ namespace tests\backend;
 
 use common\models\FileStorageItem;
 use PHPUnit\Framework\Assert;
+use trntv\filekit\actions\UploadAction;
 use Yii;
 use yii\helpers\FileHelper;
 
@@ -119,6 +120,7 @@ class StorageUploadCest
             Yii::$app->request->enableCsrfValidation = true;
             [$controller] = Yii::$app->createController('file/storage');
             $action = $controller->createAction($id);
+            Assert::assertInstanceOf(UploadAction::class, $action);
 
             Assert::assertFalse($action->disableCsrf, "$id must not disable CSRF");
             Assert::assertTrue(Yii::$app->request->enableCsrfValidation, "$id turned CSRF validation off");
@@ -170,9 +172,6 @@ class StorageUploadCest
         return Yii::getAlias('@storage/web/source');
     }
 
-    /**
-     * @return string[]
-     */
     protected function dirIndexPath(): string
     {
         return $this->sourceDir() . '/.dirindex';

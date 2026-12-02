@@ -5,6 +5,7 @@ namespace tests\frontend\functional;
 use common\models\FileStorageItem;
 use PHPUnit\Framework\Assert;
 use tests\frontend\FunctionalTester;
+use trntv\filekit\actions\UploadAction;
 use Yii;
 use yii\helpers\FileHelper;
 
@@ -87,6 +88,7 @@ class AvatarUploadCest
         Yii::$app->request->enableCsrfValidation = true;
         [$controller] = Yii::$app->createController('user/default');
         $action = $controller->createAction('avatar-upload');
+        Assert::assertInstanceOf(UploadAction::class, $action);
 
         Assert::assertFalse($action->disableCsrf, 'avatar-upload must not disable CSRF');
         Assert::assertTrue(Yii::$app->request->enableCsrfValidation, 'avatar-upload turned CSRF validation off');

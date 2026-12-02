@@ -3,6 +3,7 @@
 namespace tests\common\unit;
 
 use Codeception\Test\Unit;
+use common\helpers\Env;
 
 /**
  * Checks the address list that Gii and the debug toolbar are limited to.
@@ -19,12 +20,14 @@ class DebugAllowedIpsTest extends Unit
         $this->env = $_ENV;
         $this->server = $_SERVER;
         unset($_ENV['DEBUG_ALLOWED_IPS'], $_SERVER['DEBUG_ALLOWED_IPS']);
+        Env::flush();
     }
 
     protected function _after()
     {
         $_ENV = $this->env;
         $_SERVER = $this->server;
+        Env::flush();
     }
 
     private function loadDebugIps()

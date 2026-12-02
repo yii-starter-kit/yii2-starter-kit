@@ -3,6 +3,8 @@
 namespace tests\common\_support;
 
 use Codeception\Module;
+use yii\base\Event;
+use yii\web\Controller;
 use yii\web\UploadedFile;
 
 /**
@@ -24,10 +26,38 @@ class UploadHelper extends Module
      */
     public function sendMultipartPost(string $uri, array $params, array $files): void
     {
+        // The connector passes $_FILES through http_build_query()/parse_str(), so `size` and
+        // `error` arrive as strings, and UploadedFile compares `error` strictly with UPLOAD_ERR_OK.
+        // Restore the integer types before the action runs.
+        $restoreTypes = static function () {
+            $_FILES = self::castFileInfo($_FILES);
+            UploadedFile::reset();
+        };
+        Event::on(Controller::class, Controller::EVENT_BEFORE_ACTION, $restoreTypes);
         // The Yii2 connector keeps the application between requests, so drop cached instances.
         UploadedFile::reset();
-        $this->getModule('Yii2')->_request('POST', $uri, $params, $files);
-        UploadedFile::reset();
+        try {
+            $this->getModule('Yii2')->_request('POST', $uri, $params, $files);
+        } finally {
+            Event::off(Controller::class, Controller::EVENT_BEFORE_ACTION, $restoreTypes);
+            UploadedFile::reset();
+        }
+    }
+
+    /**
+     * Casts `size` and `error` entries back to integers, including nested (multiple) uploads.
+     */
+    private static function castFileInfo(array $files): array
+    {
+        foreach ($files as $key => $value) {
+            if (is_array($value)) {
+                $files[$key] = self::castFileInfo($value);
+            } elseif (($key === 'size' || $key === 'error') && is_numeric($value)) {
+                $files[$key] = (int) $value;
+            }
+        }
+
+        return $files;
     }
 
     /**

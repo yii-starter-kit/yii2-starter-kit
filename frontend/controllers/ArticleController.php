@@ -75,6 +75,14 @@ class ArticleController extends Controller
             throw new NotFoundHttpException;
         }
 
+        $isPublishedArticle = Article::find()
+            ->published()
+            ->andWhere([Article::tableName() . '.id' => $model->article_id])
+            ->exists();
+        if (!$isPublishedArticle) {
+            throw new NotFoundHttpException;
+        }
+
         return Yii::$app->response->sendStreamAsFile(
             Yii::$app->fileStorage->getFilesystem()->readStream($model->path),
             $model->name

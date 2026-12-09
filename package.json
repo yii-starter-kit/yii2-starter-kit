@@ -12,7 +12,7 @@
   "devDependencies": {
     "@babel/core": "^7.29.16",
     "@babel/preset-env": "^7.29.14",
-    "@commitlint/cli": "^21.2.4",
+    "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.2.4",
     "babel-loader": "^10.1.1",
     "css-loader": "^7.1.5",
